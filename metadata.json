@@ -1,0 +1,6 @@
+{
+  "name": "CourtSide Hub",
+  "description": "Persoonlijke, advertentievrije NBA hub voor mobiel, desktop en Google TV met spoiler-vrije modus en team-branding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

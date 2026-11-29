@@ -201,55 +201,168 @@
       box-shadow: 0 0 0 2px var(--team-accent-soft);
     }
 
-    /* Instant Classic Badges */
+    /* Rustige, spoilervrije Spannings- & Prestatiebadges */
     .classic-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.375rem;
-      padding: 0.2rem 0.6rem;
+      gap: 0.35rem;
+      padding: 0.18rem 0.55rem;
       border-radius: 0.45rem;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.01em;
       white-space: nowrap;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      background-color: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.26);
+      background-color: rgba(245, 158, 11, 0.10);
       color: #FBBF24;
     }
 
-    .classic-badge--buzzer {
-      border-color: rgba(56, 189, 248, 0.38);
-      background-color: rgba(56, 189, 248, 0.14);
-      color: #38BDF8;
+    .classic-badge--thriller {
+      border-color: rgba(249, 115, 22, 0.30);
+      background-color: rgba(249, 115, 22, 0.11);
+      color: #FDBA74;
     }
 
+    .classic-badge--overtime,
+    .classic-badge--buzzer {
+      border-color: rgba(56, 189, 248, 0.28);
+      background-color: rgba(56, 189, 248, 0.10);
+      color: #7DD3FC;
+    }
+
+    .classic-badge--performance,
     .classic-badge--fifty {
-      border-color: rgba(244, 114, 182, 0.38);
-      background-color: rgba(244, 114, 182, 0.14);
-      color: #F472B6;
+      border-color: rgba(250, 204, 21, 0.28);
+      background-color: rgba(250, 204, 21, 0.10);
+      color: #FDE047;
     }
 
     .classic-badge--comeback {
-      border-color: rgba(52, 211, 153, 0.38);
-      background-color: rgba(52, 211, 153, 0.14);
-      color: #34D399;
+      border-color: rgba(52, 211, 153, 0.28);
+      background-color: rgba(52, 211, 153, 0.10);
+      color: #6EE7B7;
+    }
+
+    .classic-badge--upset {
+      border-color: rgba(244, 114, 182, 0.28);
+      background-color: rgba(244, 114, 182, 0.10);
+      color: #F9A8D4;
     }
 
     html:not(.dark) .classic-badge {
-      color: #B45309;
-      background-color: rgba(245, 158, 11, 0.12);
+      color: #92400E;
+      background-color: rgba(245, 158, 11, 0.10);
     }
+    html:not(.dark) .classic-badge--thriller {
+      color: #9A3412;
+      background-color: rgba(249, 115, 22, 0.10);
+    }
+    html:not(.dark) .classic-badge--overtime,
     html:not(.dark) .classic-badge--buzzer {
-      color: #0369A1;
-      background-color: rgba(14, 165, 233, 0.12);
+      color: #075985;
+      background-color: rgba(14, 165, 233, 0.10);
     }
+    html:not(.dark) .classic-badge--performance,
     html:not(.dark) .classic-badge--fifty {
-      color: #BE185D;
-      background-color: rgba(236, 72, 153, 0.12);
+      color: #854D0E;
+      background-color: rgba(234, 179, 8, 0.12);
     }
     html:not(.dark) .classic-badge--comeback {
-      color: #047857;
-      background-color: rgba(16, 185, 129, 0.12);
+      color: #065F46;
+      background-color: rgba(16, 185, 129, 0.10);
+    }
+    html:not(.dark) .classic-badge--upset {
+      color: #9D174D;
+      background-color: rgba(236, 72, 153, 0.10);
+    }
+
+    /* Horizontale Dagstrip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .date-strip-btn {
+      min-width: 72px;
+      min-height: 44px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+    .date-strip-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    html:not(.dark) .date-strip-btn:hover {
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    .date-strip-btn.is-active {
+      background-color: var(--team-accent-soft);
+      border-color: var(--team-accent);
+      color: var(--team-accent);
+    }
+    .date-strip-btn.is-today:not(.is-active) {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+    }
+    html:not(.dark) .date-strip-btn.is-today:not(.is-active) {
+      border-color: rgba(15, 23, 42, 0.25);
+    }
+
+    .fav-star-btn {
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      min-width: 30px;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+    .fav-star-btn:hover {
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.55);
+      background-color: rgba(251, 191, 36, 0.12);
+      transform: scale(1.06);
+    }
+    .fav-star-btn.is-followed {
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.6);
+      background-color: rgba(251, 191, 36, 0.16);
+    }
+
+    /* Sticky kolom voor horizontaal scrollbare inline boxscore */
+    .boxscore-sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background-color: var(--bg-elevated);
+    }
+    thead .boxscore-sticky-col {
+      z-index: 12;
+    }
+    tr.is-fav-player {
+      background-color: rgba(245, 158, 11, 0.14);
+    }
+    tr.is-fav-player .boxscore-sticky-col {
+      background-color: #2c2415;
+    }
+    html:not(.dark) tr.is-fav-player .boxscore-sticky-col {
+      background-color: #FEF3C7;
     }
 
     /* ==========================================================================
@@ -269,6 +382,24 @@
       animation: scaleInFast 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* Docked Theater & Floating Picture-in-Picture Speler (zonder backdrop-filter op video) */
+    .theater-dock-slot {
+      position: relative;
+      width: 100%;
+    }
+
+    .theater-player-shell {
+      background-color: #161616;
+      color: #F4F4F5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      transition: box-shadow 200ms ease, border-color 200ms ease;
+    }
+
     .theater-video-wrap {
       position: relative;
       width: 100%;
@@ -286,20 +417,70 @@
       border: 0;
     }
 
-    .theater-modal-shell.is-tv-fullscreen {
-      padding: 0 !important;
+    .theater-facade {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background-color: #09090b;
+      transition: opacity 220ms ease;
     }
 
-    .theater-modal-shell.is-tv-fullscreen .theater-dialog {
-      max-width: 100vw !important;
+    .theater-facade.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Zwevende Mini-Player rechtsonder zonder iframe uit de DOM te verplaatsen */
+    .theater-player-shell.is-floating-pip {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: min(370px, calc(100vw - 2rem));
+      z-index: 48;
+      border-radius: 0.9rem;
+      border-color: var(--team-accent);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
+    }
+
+    body.miniplayer-active .theater-player-shell.is-floating-pip {
+      bottom: 7.5rem;
+    }
+
+    @media (min-width: 768px) {
+      body.miniplayer-active .theater-player-shell.is-floating-pip {
+        bottom: 6.25rem;
+      }
+    }
+
+    .theater-player-shell.is-floating-pip .theater-dock-header,
+    .theater-player-shell.is-floating-pip .theater-dock-footer,
+    .theater-player-shell.is-floating-pip .theater-recap-switcher {
+      display: none !important;
+    }
+
+    .theater-player-shell .theater-pip-bar {
+      display: none;
+    }
+
+    .theater-player-shell.is-floating-pip .theater-pip-bar {
+      display: flex;
+    }
+
+    /* TV Fullscreen modus (puur zwart vlak zonder zware GPU-blur) */
+    .theater-player-shell.is-tv-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
+      max-width: 100vw !important;
       max-height: 100vh !important;
+      z-index: 60 !important;
       border-radius: 0 !important;
       border: none !important;
+      background-color: #000000 !important;
     }
 
-    .theater-modal-shell.is-tv-fullscreen .theater-video-wrap {
+    .theater-player-shell.is-tv-fullscreen .theater-video-wrap {
       flex: 1 1 auto;
       aspect-ratio: auto;
       height: 100%;
@@ -362,25 +543,6 @@
       .hub-card {
         padding: 2rem !important;
         border-radius: 1.25rem !important;
-      }
-
-      .theater-modal-shell {
-        padding: 0 !important;
-      }
-
-      .theater-dialog {
-        max-width: 100vw !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        max-height: 100vh !important;
-        border-radius: 0 !important;
-        border: none !important;
-      }
-
-      .theater-video-wrap {
-        flex: 1 1 auto;
-        aspect-ratio: auto;
-        height: 100%;
       }
 
       [data-dpad]:focus-visible,
@@ -529,22 +691,173 @@
        ======================================================================== -->
   <main class="tv-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- Actieve Team Banner -->
-    <div id="selected-team-bar" class="hidden mb-6 px-4 py-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span id="selected-team-swatch" class="w-3 h-3 rounded-sm shrink-0"></span>
-        <p class="text-sm font-medium" style="color: var(--text-primary);">
-          Actieve team-branding: <strong id="selected-team-name" class="font-bold"></strong>
-          <span class="text-xs ml-2" style="color: var(--text-muted);" id="selected-team-conference"></span>
+    <!-- Subtiele Actieve Team Indicator -->
+    <div id="selected-team-bar" class="hidden mb-5 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span id="selected-team-swatch" class="w-2.5 h-2.5 rounded-sm shrink-0"></span>
+        <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
+          Team-accent: <strong id="selected-team-name" class="font-semibold" style="color: var(--text-primary);"></strong>
+          <span class="text-xs ml-1.5" style="color: var(--text-muted);" id="selected-team-conference"></span>
         </p>
       </div>
       <button id="reset-team-btn"
               type="button"
               data-dpad="banner"
-              class="min-h-[36px] px-3 py-1 rounded-md text-xs font-medium border border-[var(--border-subtle)] hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer transition-colors">
-        Reset naar neutraal
+              class="min-h-[32px] px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border-subtle)] hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer transition-colors">
+        Neutraal
       </button>
     </div>
+
+    <!-- ====================================================================
+         DOCKED THEATER & ZWEVENDE PICTURE-IN-PICTURE VIDEOSPELER (DEEL 3)
+         Blijft altijd in #theater-dock-slot in de DOM zodat scrollen nooit
+         de spelende iframe herlaadt.
+         ==================================================================== -->
+    <section id="theater-dock-section"
+             class="hidden mb-6 sm:mb-8"
+             aria-label="Actieve videospeler">
+      <div id="theater-dock-slot" class="theater-dock-slot max-w-5xl mx-auto">
+        <div id="theater-player-shell" class="theater-player-shell">
+
+          <!-- Compacte balk alleen zichtbaar in zwevende PiP-modus -->
+          <div class="theater-pip-bar items-center justify-between gap-2 px-3 py-2 bg-[#161616] border-b border-white/10">
+            <p id="theater-pip-title" class="text-xs font-semibold text-white truncate flex-1">
+              Video speelt...
+            </p>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="theater-pip-top-btn"
+                      type="button"
+                      title="Scroll terug naar grote speler"
+                      class="px-2 py-1 rounded text-[11px] font-medium bg-white/10 hover:bg-white/20 text-zinc-100 cursor-pointer transition-colors">
+                ▲ Terug
+              </button>
+              <button id="theater-pip-close-btn"
+                      type="button"
+                      aria-label="Sluit zwevende speler"
+                      class="px-2 py-1 rounded text-[11px] font-medium bg-white/10 hover:bg-red-500/30 text-zinc-100 cursor-pointer transition-colors">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Volledige Theater Header (verborgen tijdens floating PiP) -->
+          <div class="theater-dock-header flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/10 shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                <span id="theater-source-badge">1080p voorkeur</span>
+                <span aria-hidden="true">·</span>
+                <span id="theater-mode-subtitle">Spoiler-vrije modus actief</span>
+              </div>
+              <h2 id="theater-title" class="text-base sm:text-lg font-bold text-white truncate">
+                Video Afspelen
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="theater-mute-btn"
+                      type="button"
+                      data-dpad="theater"
+                      class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-100 flex items-center gap-1.5 cursor-pointer transition-colors">
+                <span id="theater-mute-label">Geluid Aan</span>
+              </button>
+
+              <button id="theater-fullscreen-btn"
+                      type="button"
+                      data-dpad="theater"
+                      class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-100 hidden sm:flex items-center gap-1.5 cursor-pointer transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                </svg>
+                <span id="theater-fs-label">TV Fullscreen</span>
+              </button>
+
+              <button id="theater-close-btn"
+                      type="button"
+                      data-dpad="theater"
+                      aria-label="Sluit videospeler"
+                      class="min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white flex items-center gap-1.5 cursor-pointer transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                <span>Sluiten</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recap-versie kiezer binnen speler (indien meerdere recaps beschikbaar) -->
+          <div id="theater-recap-switcher"
+               class="theater-recap-switcher hidden flex-wrap items-center gap-2 px-4 sm:px-6 py-2.5 bg-[#121212] border-b border-white/10">
+          </div>
+
+          <!-- 16:9 Video Stage met lichte Thumbnail-Facade + enkele YouTube mount -->
+          <div class="theater-video-wrap">
+            <div id="yt-player-mount"></div>
+
+            <!-- Lichte Thumbnail Facade (voorkomt flitsen en houdt opstart licht) -->
+            <button id="yt-thumbnail-facade"
+                    type="button"
+                    aria-label="Start videospeler"
+                    class="theater-facade flex flex-col items-center justify-center cursor-pointer border-0 p-0 text-white">
+              <img id="yt-facade-img"
+                   src=""
+                   alt=""
+                   loading="lazy"
+                   class="w-full h-full object-cover opacity-65" />
+              <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center gap-2.5 p-4">
+                <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-xl"
+                     style="background-color: var(--team-accent); color: var(--team-accent-contrast);">
+                  <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                  </svg>
+                </div>
+                <span id="yt-facade-label" class="text-xs sm:text-sm font-semibold text-zinc-100">
+                  1080p speler laden...
+                </span>
+              </div>
+            </button>
+
+            <div id="theater-fallback-overlay" class="hidden absolute inset-0 z-10 bg-[#121212] flex flex-col items-center justify-center p-6 text-center">
+              <p class="text-base sm:text-lg font-bold text-white mb-2">
+                Video kon niet in de pagina worden afgespeeld
+              </p>
+              <p class="text-xs sm:text-sm text-zinc-400 max-w-md mb-5">
+                De browser of rechthebbende blokkeert embedded weergave voor deze clip. Open de video direct op YouTube of rond handmatig af.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <a id="theater-external-link"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-dpad="theater"
+                   class="btn-team-accent min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2">
+                  Open op YouTube
+                </a>
+                <button id="theater-fallback-finish-btn"
+                        type="button"
+                        data-dpad="theater"
+                        class="min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium bg-white/10 hover:bg-white/15 text-white cursor-pointer">
+                  Video Afronden
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volledige Theater Footer (verborgen tijdens floating PiP) -->
+          <div class="theater-dock-footer flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-t border-white/10 text-xs text-zinc-400 shrink-0 bg-[#181818]">
+            <span id="theater-footer-hint">
+              Scrol omlaag om door te bladeren: speler zweeft automatisch rechtsonder mee.
+            </span>
+            <button id="theater-sim-end-btn"
+                    type="button"
+                    data-dpad="theater"
+                    class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer transition-colors">
+              Afronden &amp; Sluiten
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ====================================================================
          VIEW 1: WEDSTRIJDEN & RECAPS
@@ -582,7 +895,54 @@
         </div>
       </section>
 
-      <section class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[var(--border-subtle)]"
+      <!-- Horizontale Dagstrip (Belgische tijd: Europe/Brussels) -->
+      <section id="date-strip-section"
+               class="mb-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 sm:p-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2"
+               aria-label="Speeldag kiezen (Belgische tijd)">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1">
+          <button id="date-prev-btn"
+                  type="button"
+                  data-dpad="filter"
+                  aria-label="Vorige dag"
+                  title="Vorige dag"
+                  class="min-h-[44px] min-w-[38px] px-2.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 shrink-0 cursor-pointer transition-colors">
+            ◀
+          </button>
+
+          <div id="date-strip-container"
+               class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 py-0.5"
+               role="group"
+               aria-label="Snelle dagnavigatie">
+          </div>
+
+          <button id="date-next-btn"
+                  type="button"
+                  data-dpad="filter"
+                  aria-label="Volgende dag"
+                  title="Volgende dag"
+                  class="min-h-[44px] min-w-[38px] px-2.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 shrink-0 cursor-pointer transition-colors">
+            ▶
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 justify-end">
+          <button id="date-today-btn"
+                  type="button"
+                  data-dpad="filter"
+                  title="Spring snel terug naar vandaag (Belgische tijd)"
+                  class="min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 whitespace-nowrap shrink-0 cursor-pointer transition-colors">
+            Vandaag
+          </button>
+          <label for="date-picker-input" class="sr-only">Kies specifieke datum</label>
+          <input id="date-picker-input"
+                 type="date"
+                 data-dpad="filter"
+                 aria-label="Kies specifieke datum"
+                 class="min-h-[44px] px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] cursor-pointer shrink-0">
+        </div>
+      </section>
+
+      <section class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]"
                role="toolbar"
                aria-label="Filter wedstrijden">
         <div class="flex flex-wrap items-center gap-2">
@@ -592,7 +952,7 @@
           </button>
           <button type="button" data-filter="classics" data-dpad="filter"
                   class="filter-tab min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-subtle)] whitespace-nowrap shrink-0 cursor-pointer transition-colors">
-            Instant Classics (<span id="count-classics">0</span>)
+            Spannende Duels (<span id="count-classics">0</span>)
           </button>
           <button type="button" data-filter="unwatched" data-dpad="filter"
                   class="filter-tab min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-subtle)] whitespace-nowrap shrink-0 cursor-pointer transition-colors">
@@ -615,7 +975,7 @@
       </section>
 
       <section id="games-grid"
-               class="tv-grid grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6"
+               class="tv-grid grid grid-cols-1 lg:grid-cols-2 items-start gap-4 sm:gap-6"
                aria-live="polite">
       </section>
 
@@ -816,101 +1176,7 @@
     <audio id="podcast-audio-el" preload="metadata"></audio>
   </aside>
 
-  <!-- ========================================================================
-       MODAL 1: YOUTUBE THEATER & TV FULLSCREEN SPELER (VOOR RECAPS & PODCAST VIDEO)
-       ======================================================================== -->
-  <div id="theater-modal"
-       class="theater-modal-shell hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2 sm:p-6"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="theater-title">
-    <div class="theater-dialog modal-surface w-full max-w-6xl rounded-2xl overflow-hidden flex flex-col max-h-[94vh] shadow-2xl">
-
-      <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/10 shrink-0">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 text-xs text-zinc-400">
-            <span id="theater-source-badge">1080p Theater Speler</span>
-            <span aria-hidden="true">·</span>
-            <span id="theater-mode-subtitle">Spoiler-vrije modus actief</span>
-          </div>
-          <h2 id="theater-title" class="text-base sm:text-lg font-bold text-white truncate">
-            Video Afspelen
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="theater-mute-btn"
-                  type="button"
-                  data-dpad="theater"
-                  class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-100 flex items-center gap-1.5 cursor-pointer transition-colors">
-            <span id="theater-mute-label">Geluid Aan</span>
-          </button>
-
-          <button id="theater-fullscreen-btn"
-                  type="button"
-                  data-dpad="theater"
-                  class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-100 hidden sm:flex items-center gap-1.5 cursor-pointer transition-colors">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-            </svg>
-            <span id="theater-fs-label">TV Fullscreen</span>
-          </button>
-
-          <button id="theater-close-btn"
-                  type="button"
-                  data-dpad="theater"
-                  aria-label="Sluit videospeler"
-                  class="min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white flex items-center gap-1.5 cursor-pointer transition-colors">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-            <span>Sluiten</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="theater-video-wrap">
-        <div id="yt-player-mount"></div>
-        <div id="theater-fallback-overlay" class="hidden absolute inset-0 bg-[#121212] flex flex-col items-center justify-center p-6 text-center">
-          <p class="text-base sm:text-lg font-bold text-white mb-2">
-            Video kon niet in de pagina worden afgespeeld
-          </p>
-          <p class="text-xs sm:text-sm text-zinc-400 max-w-md mb-5">
-            De browser of rechthebbende blokkeert embedded weergave voor deze clip. Open de video direct op YouTube of rond handmatig af.
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <a id="theater-external-link"
-               href="#"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-dpad="theater"
-               class="btn-team-accent min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2">
-              Open op YouTube
-            </a>
-            <button id="theater-fallback-finish-btn"
-                    type="button"
-                    data-dpad="theater"
-                    class="min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium bg-white/10 hover:bg-white/15 text-white cursor-pointer">
-              Video Afronden
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-t border-white/10 text-xs text-zinc-400 shrink-0 bg-[#181818]">
-        <span id="theater-footer-hint">
-          Sluit automatisch bij einde video (<code class="font-mono text-zinc-300">onStateChange === 0</code>).
-        </span>
-        <button id="theater-sim-end-btn"
-                type="button"
-                data-dpad="theater"
-                class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer transition-colors">
-          Afronden &amp; Sluiten
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- Videospeler is verplaatst naar #theater-dock-section in <main> voor vloeiende floating PiP zonder iframe-herlading -->
 
   <!-- ========================================================================
        MODAL 2: DONKERE BOXSCORE MODAL
@@ -1094,6 +1360,53 @@
                 <option value="60">Elk uur (60 minuten)</option>
               </select>
             </div>
+          </div>
+        </section>
+
+        <!-- Favoriete Teams & Spelers ("Follow") -->
+        <section class="rounded-xl bg-[#161616] border border-white/10 p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-white">Favoriete Teams &amp; Spelers (Follow)</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Wedstrijden met jouw favoriete teams worden automatisch bovenaan vastgepind. Je kunt teams ook direct op elke wedstrijdkaart aan- of uitsterren.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <label for="fav-team-add-select" class="block text-xs font-medium text-zinc-400">
+              Favoriet NBA-team toevoegen
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="fav-team-add-select"
+                      data-dpad="settings"
+                      class="flex-1 min-h-[42px] px-3 py-2 rounded-lg text-sm bg-[#262626] border border-white/10 text-white"></select>
+              <button id="fav-team-add-btn"
+                      type="button"
+                      data-dpad="settings"
+                      class="btn-team-accent min-h-[42px] px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer shrink-0">
+                Volg Team
+              </button>
+            </div>
+            <div id="favorite-teams-chips" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 space-y-2.5">
+            <label for="fav-player-input" class="block text-xs font-medium text-zinc-400">
+              Favoriete speler toevoegen (spoilervrij gemarkeerd)
+            </label>
+            <form id="add-favorite-player-form" class="flex flex-col sm:flex-row gap-2">
+              <input id="fav-player-input"
+                     type="text"
+                     placeholder="Naam speler (bijv. Nikola Jokić of LeBron James)"
+                     data-dpad="settings"
+                     class="flex-1 min-h-[42px] px-3 py-2 rounded-lg text-sm bg-[#262626] border border-white/10 text-white placeholder-zinc-500" />
+              <button type="submit"
+                      data-dpad="settings"
+                      class="btn-team-accent min-h-[42px] px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer shrink-0">
+                Volg Speler
+              </button>
+            </form>
+            <div id="favorite-players-chips" class="flex flex-wrap gap-2 pt-1"></div>
           </div>
         </section>
 
@@ -1330,7 +1643,7 @@
                 data-dpad="footer"
                 class="font-mono py-1 cursor-pointer select-none"
                 title="Klik 5x snel voor Debug Console">
-          v1.3.0-fase4
+          v1.7.0-deel1
         </button>
       </div>
     </div>
@@ -1413,6 +1726,7 @@
         away: { id: 'BOS', name: 'Boston Celtics', record: '11-3', score: 124 },
         home: { id: 'DEN', name: 'Denver Nuggets', record: '10-4', score: 121 },
         status: 'Final · OT',
+        statusState: 'post',
         arena: 'Ball Arena, Denver',
         tipoff: 'Afgelopen nacht',
         durationRecap: '9:42 Full Highlights',
@@ -1444,6 +1758,7 @@
         away: { id: 'UTA', name: 'Utah Jazz', record: '4-10', score: 118 },
         home: { id: 'LAL', name: 'Los Angeles Lakers', record: '10-4', score: 126 },
         status: 'Final',
+        statusState: 'post',
         arena: 'Crypto.com Arena, Los Angeles',
         tipoff: 'Afgelopen nacht',
         durationRecap: '10:05 Full Highlights',
@@ -1475,6 +1790,7 @@
         away: { id: 'PHI', name: 'Philadelphia 76ers', record: '6-8', score: 112 },
         home: { id: 'ORL', name: 'Orlando Magic', record: '9-6', score: 114 },
         status: 'Final',
+        statusState: 'post',
         arena: 'Kia Center, Orlando',
         tipoff: 'Afgelopen nacht',
         durationRecap: '11:12 Extended Highlights',
@@ -1506,6 +1822,7 @@
         away: { id: 'PHX', name: 'Phoenix Suns', record: '9-5', score: 115 },
         home: { id: 'SAC', name: 'Sacramento Kings', record: '8-6', score: 108 },
         status: 'Final',
+        statusState: 'post',
         arena: 'Golden 1 Center, Sacramento',
         tipoff: 'Afgelopen nacht',
         durationRecap: '9:14 Full Highlights',
@@ -1548,10 +1865,14 @@
 
     /* === STATE & LOCALSTORAGE PERSISTENCE === */
     const STORAGE_KEY = 'courtside_hub_state_v1';
+    const CACHE_STORAGE_KEY = 'courtside_hub_cache_v1';
 
     const DEFAULT_STATE = {
+      schemaVersion: 5,
       theme: 'dark',
       favoriteTeam: '',
+      favoriteTeams: [],
+      favoritePlayers: [],
       globalSpoilersHidden: true,
       revealedGameIds: [],
       watchedGameIds: [],
@@ -1565,11 +1886,13 @@
       customYoutubeChannels: [],
       podcastFeeds: structuredClone(DEFAULT_PODCAST_FEEDS),
       podcastVolume: 0.85,
-      version: '1.3.0-fase4'
+      version: '1.7.0-deel1'
     };
 
     let appState = loadState();
     let activeGames = [];
+    let selectedDateStr = ''; // Wordt bij init op huidige NBA-speeldag gezet (YYYY-MM-DD)
+    let expandedBoxscoreMap = {}; // { [gameId]: { open: boolean, teamSide: 'away'|'home', loading: boolean, error: string|null } }
     let podcastEpisodes = [...FALLBACK_PODCAST_EPISODES];
     let debugLogs = [];
     let swStatusText = 'Niet ondersteund';
@@ -1580,7 +1903,10 @@
     let theaterModeType = 'game'; // 'game' | 'podcast'
     let isTheaterMuted = false;
     let currentTheaterGameId = null;
+    let currentTheaterVideoId = null;
     let currentTheaterFullscreen = false;
+    let isTheaterFloating = false;
+    let theaterDockObserver = null;
     let currentBoxscoreGameId = null;
     let currentBoxscoreTeamSide = 'away';
     let currentPodcastEpisode = null;
@@ -1595,39 +1921,60 @@
       if (debugLogs.length > 40) debugLogs.length = 40;
     }
 
+    /* === STATE MIGRATIE (VEILIGE BACKWARDS-COMPATIBILITEIT) === */
+    function migrateState(parsed) {
+      if (!parsed || typeof parsed !== 'object') {
+        return structuredClone(DEFAULT_STATE);
+      }
+
+      // Migreer eventueel oude customPodcastFeeds uit Fase 3
+      let feeds = Array.isArray(parsed.podcastFeeds) && parsed.podcastFeeds.length > 0
+        ? parsed.podcastFeeds
+        : structuredClone(DEFAULT_PODCAST_FEEDS);
+
+      if (Array.isArray(parsed.customPodcastFeeds) && parsed.customPodcastFeeds.length > 0 && !parsed.podcastFeeds) {
+        parsed.customPodcastFeeds.forEach(oldPod => {
+          feeds.push({
+            id: oldPod.id || `pod-${Date.now()}`,
+            name: oldPod.name,
+            audioRssUrl: oldPod.rssUrl || '',
+            youtubeRssUrl: '',
+            titleFilter: '',
+            isDefault: false
+          });
+        });
+      }
+
+      // Valideer nieuwe favorieten-velden met veilige standaardwaarden ([]) voor oude backups
+      const validTeamIds = new Set(NBA_TEAMS.map(t => t.id));
+      const cleanFavoriteTeams = Array.isArray(parsed.favoriteTeams)
+        ? [...new Set(parsed.favoriteTeams.filter(id => typeof id === 'string' && validTeamIds.has(id)))]
+        : [];
+
+      const cleanFavoritePlayers = Array.isArray(parsed.favoritePlayers)
+        ? [...new Set(parsed.favoritePlayers.map(p => (typeof p === 'string' ? p.trim() : '')).filter(Boolean))]
+        : [];
+
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        schemaVersion: DEFAULT_STATE.schemaVersion,
+        version: DEFAULT_STATE.version,
+        favoriteTeams: cleanFavoriteTeams,
+        favoritePlayers: cleanFavoritePlayers,
+        revealedGameIds: Array.isArray(parsed.revealedGameIds) ? parsed.revealedGameIds : [],
+        watchedGameIds: Array.isArray(parsed.watchedGameIds) ? parsed.watchedGameIds : [],
+        watchLaterIds: Array.isArray(parsed.watchLaterIds) ? parsed.watchLaterIds : [],
+        customYoutubeChannels: Array.isArray(parsed.customYoutubeChannels) ? parsed.customYoutubeChannels : [],
+        podcastFeeds: feeds
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-
-        // Migreer eventueel oude customPodcastFeeds uit Fase 3
-        let feeds = Array.isArray(parsed.podcastFeeds) && parsed.podcastFeeds.length > 0
-          ? parsed.podcastFeeds
-          : structuredClone(DEFAULT_PODCAST_FEEDS);
-
-        if (Array.isArray(parsed.customPodcastFeeds) && parsed.customPodcastFeeds.length > 0 && !parsed.podcastFeeds) {
-          parsed.customPodcastFeeds.forEach(oldPod => {
-            feeds.push({
-              id: oldPod.id || `pod-${Date.now()}`,
-              name: oldPod.name,
-              audioRssUrl: oldPod.rssUrl || '',
-              youtubeRssUrl: '',
-              titleFilter: '',
-              isDefault: false
-            });
-          });
-        }
-
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          revealedGameIds: Array.isArray(parsed.revealedGameIds) ? parsed.revealedGameIds : [],
-          watchedGameIds: Array.isArray(parsed.watchedGameIds) ? parsed.watchedGameIds : [],
-          watchLaterIds: Array.isArray(parsed.watchLaterIds) ? parsed.watchLaterIds : [],
-          customYoutubeChannels: Array.isArray(parsed.customYoutubeChannels) ? parsed.customYoutubeChannels : [],
-          podcastFeeds: feeds
-        };
+        return migrateState(JSON.parse(raw));
       } catch (err) {
         console.warn('Kon opgeslagen status niet laden:', err);
         return structuredClone(DEFAULT_STATE);
@@ -1683,26 +2030,328 @@
       return val;
     }
 
-    /* === INSTANT CLASSIC ALGORITME === */
-    function detectInstantClassics(title, extraText = '') {
-      const haystack = `${title || ''} ${extraText || ''}`.toLowerCase();
-      const badges = [];
+    /* === TIJDELIJKE API-CACHE (GESCHEIDEN VAN GEBRUIKERSDATA) === */
+    function readCacheStore() {
+      try {
+        const raw = localStorage.getItem(CACHE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
 
-      if (/\b(ot|2ot|3ot|overtime|verlenging)\b/i.test(haystack)) {
-        badges.push({ label: '🔥 OT Thriller', variant: 'ot' });
+    function getCachedData(key) {
+      const store = readCacheStore();
+      const entry = store[key];
+      if (!entry || typeof entry !== 'object') return null;
+      if (entry.expiresAt && Date.now() > entry.expiresAt) return null;
+      return entry.data ?? null;
+    }
+
+    function setCachedData(key, data, ttlMs) {
+      try {
+        const store = readCacheStore();
+        const now = Date.now();
+        // Ruim verlopen entries op zodat de cache klein blijft
+        Object.keys(store).forEach(k => {
+          if (store[k] && store[k].expiresAt && now > store[k].expiresAt) {
+            delete store[k];
+          }
+        });
+        store[key] = {
+          fetchedAt: now,
+          expiresAt: now + ttlMs,
+          data
+        };
+        localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(store));
+      } catch (err) {
+        // Als opslag vol zit, cache eenmalig opschonen
+        try {
+          localStorage.removeItem(CACHE_STORAGE_KEY);
+        } catch (_) {}
       }
-      if (/\b(5[0-9]|6[0-9]|7[0-9])\s*(pts|points|pt|punten)\b/i.test(haystack) || /50pt/i.test(haystack)) {
-        badges.push({ label: '⭐ 50pt Game', variant: 'fifty' });
+    }
+
+    /* === DATUM & SPEELDAG HELPERS (BELGISCHE TIJD / EUROPE/BRUSSELS) === */
+    const APP_TIMEZONE = 'Europe/Brussels';
+
+    function getBrusselsIsoDateFromDate(dateObj) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: APP_TIMEZONE,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(dateObj);
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        return `${map.year}-${map.month}-${map.day}`;
+      } catch (_) {
+        return dateObj.toISOString().slice(0, 10);
       }
-      if (/(buzzer[\s-]?beater|game[\s-]?winner|walk[\s-]?off|clutch finish|wild ending)/i.test(haystack)) {
-        badges.push({ label: '⚡ Buzzer Beater', variant: 'buzzer' });
+    }
+
+    function getDefaultBrusselsDateStr() {
+      return getBrusselsIsoDateFromDate(new Date());
+    }
+
+    function getDefaultNbaDateStr() {
+      return getDefaultBrusselsDateStr();
+    }
+
+    function shiftIsoDate(dateStr, deltaDays) {
+      const [y, m, d] = (dateStr || getDefaultBrusselsDateStr()).split('-').map(Number);
+      const utc = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+      utc.setUTCDate(utc.getUTCDate() + deltaDays);
+      return utc.toISOString().slice(0, 10);
+    }
+
+    function formatDutchSlateDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+      return dt.toLocaleDateString('nl-BE', {
+        timeZone: 'UTC',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function formatDateStripLabel(dateStr, todayStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+      const shortDate = dt.toLocaleDateString('nl-BE', {
+        timeZone: 'UTC',
+        day: 'numeric',
+        month: 'short'
+      });
+
+      let topLabel = dt.toLocaleDateString('nl-BE', { timeZone: 'UTC', weekday: 'short' }).replace('.', '');
+      if (dateStr === todayStr) topLabel = 'Vandaag';
+      else if (dateStr === shiftIsoDate(todayStr, -1)) topLabel = 'Gisteren';
+      else if (dateStr === shiftIsoDate(todayStr, 1)) topLabel = 'Morgen';
+
+      return { topLabel, shortDate };
+    }
+
+    function renderDateStrip() {
+      const container = document.getElementById('date-strip-container');
+      const input = document.getElementById('date-picker-input');
+      const todayBtn = document.getElementById('date-today-btn');
+      const todayStr = getDefaultBrusselsDateStr();
+      const activeDate = selectedDateStr || todayStr;
+
+      if (input) input.value = activeDate;
+      if (todayBtn) {
+        const isToday = activeDate === todayStr;
+        todayBtn.classList.toggle('tab-active', isToday);
       }
-      if (/(comeback|rally|20-point)/i.test(haystack)) {
-        badges.push({ label: '🚀 Comeback', variant: 'comeback' });
-      } else if (/\bupset\b/i.test(haystack)) {
-        badges.push({ label: '💥 Big Upset', variant: 'ot' });
+
+      if (!container) return;
+
+      // Toon 7 dagen rond de gekozen datum (-3 t/m +3) in Belgische kalenderdagen
+      const offsets = [-3, -2, -1, 0, 1, 2, 3];
+      container.innerHTML = offsets.map(offset => {
+        const dateVal = shiftIsoDate(activeDate, offset);
+        const isActive = dateVal === activeDate;
+        const isToday = dateVal === todayStr;
+        const { topLabel, shortDate } = formatDateStripLabel(dateVal, todayStr);
+        return `
+          <button type="button"
+                  data-dpad="filter"
+                  data-strip-date="${dateVal}"
+                  aria-pressed="${isActive}"
+                  aria-label="Toon wedstrijden van ${formatDutchSlateDate(dateVal)}"
+                  class="date-strip-btn ${isActive ? 'is-active' : ''} ${isToday ? 'is-today' : ''}">
+            <span class="text-[11px] font-semibold tracking-tight">${topLabel}</span>
+            <span class="text-[10px] opacity-80 tabular-nums mt-0.5">${shortDate}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateDatePickerUi() {
+      renderDateStrip();
+    }
+
+    /* === SPOILERVRIJE MUST-WATCH / SPANNINGSBADGES & FAVORIETEN HELPERS === */
+    function isGameFinished(game) {
+      if (!game) return false;
+      if (game.statusState) return game.statusState === 'post';
+      if (game.status === 'post') return true;
+      return /^final\b/i.test((game.status || '').trim());
+    }
+
+    // Oude keyword-gebaseerde Instant Classic badges (blijven behouden naast de nieuwe badges)
+    function detectInstantClassics(title, extraText = '') {
+      const haystack = `${title || ''} ${extraText || ''}`;
+      const badges = [];
+      if (/\b(\d*ot|overtime|double overtime|triple overtime|verlenging)\b/i.test(haystack)) {
+        badges.push({ id: 'ot-thriller', label: '🔥 OT Thriller', variant: 'thriller' });
+      }
+      if (/\b(5\d|6\d|7\d)\s*(pts|pt|point|points)\b/i.test(haystack)) {
+        badges.push({ id: 'fifty-pt', label: '⭐ 50pt Game', variant: 'fifty' });
+      }
+      if (/\b(buzzer[- ]?beater|game[- ]?winner|allerlaatste)\b/i.test(haystack)) {
+        badges.push({ id: 'buzzer', label: '⚡ Buzzer Beater', variant: 'buzzer' });
+      }
+      if (/\b(comeback|rally|20-point|18-point|terugkeer)\b/i.test(haystack)) {
+        badges.push({ id: 'comeback', label: '🚀 Comeback', variant: 'comeback' });
+      }
+      if (/\b(upset|stuns|shocks)\b/i.test(haystack)) {
+        badges.push({ id: 'upset', label: '💥 Big Upset', variant: 'upset' });
       }
       return badges;
+    }
+
+    // Nieuwe statistische Must-Watch badges uit Deel 1
+    function analyzeMustWatchBadges(game) {
+      if (!isGameFinished(game)) return [];
+      const badges = [];
+
+      // 1. Thriller: eindverschil van 5 punten of minder
+      const awayScore = Number(game.away?.score);
+      const homeScore = Number(game.home?.score);
+      if (Number.isFinite(awayScore) && Number.isFinite(homeScore) && Math.abs(awayScore - homeScore) <= 5) {
+        badges.push({ id: 'thriller', label: '🔥 Thriller', variant: 'thriller' });
+      }
+
+      // 2. Overtime: beslist in verlenging (OT)
+      const quarterLabels = game.boxscore?.quarters?.labels || [];
+      const hasOtQuarter = quarterLabels.some(lbl => /\b(\d*ot|overtime)\b/i.test(String(lbl)));
+      const hasOtStatus = /\b(\d*ot|overtime|verlenging)\b/i.test(`${game.status || ''} ${game.rawTitle || ''}`);
+      if (hasOtQuarter || hasOtStatus) {
+        badges.push({ id: 'overtime', label: '⏱️ Overtime', variant: 'overtime' });
+      }
+
+      // 3. Big Performance: speler met 40+ punten of een Triple-Double (boxscore of scoreboard leaders)
+      const allPlayers = [
+        ...(game.boxscore?.awayPlayers || []),
+        ...(game.boxscore?.homePlayers || [])
+      ];
+      let hasBigPerformance = allPlayers.some(player => {
+        const pts = Number(player.pts) || 0;
+        if (pts >= 40) return true;
+        const doubleDigitCategories = [player.pts, player.reb, player.ast, player.stl, player.blk]
+          .filter(val => (Number(val) || 0) >= 10).length;
+        return doubleDigitCategories >= 3;
+      });
+
+      if (!hasBigPerformance && game.scoreboardLeaders) {
+        const leaderEntries = [
+          ...(game.scoreboardLeaders.away || []),
+          ...(game.scoreboardLeaders.home || [])
+        ];
+        hasBigPerformance = leaderEntries.some(entry => {
+          if (entry.statKey === 'points' && Number(entry.value) >= 40) return true;
+          const nums = (entry.displayValue || '').match(/\d+/g);
+          if (nums && nums.length >= 3 && nums.filter(n => Number(n) >= 10).length >= 3) return true;
+          return false;
+        });
+      }
+
+      if (hasBigPerformance) {
+        badges.push({ id: 'performance', label: '⭐ Big Performance', variant: 'performance' });
+      }
+
+      return badges;
+    }
+
+    function normalizePlayerName(name) {
+      return (name || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function isPlayerFollowed(playerName) {
+      const followed = appState.favoritePlayers || [];
+      if (followed.length === 0) return false;
+      const normName = normalizePlayerName(playerName);
+      if (!normName) return false;
+      return followed.some(fav => {
+        const normFav = normalizePlayerName(fav);
+        return normFav.length >= 2 && normName.includes(normFav);
+      });
+    }
+
+    function getMatchedFavoritePlayers(game) {
+      const followed = appState.favoritePlayers || [];
+      if (followed.length === 0) return [];
+      const roster = [
+        ...(game.boxscore?.awayPlayers || []),
+        ...(game.boxscore?.homePlayers || [])
+      ];
+      const matched = [];
+      roster.forEach(player => {
+        if (isPlayerFollowed(player.name) && !matched.includes(player.name)) {
+          matched.push(player.name);
+        }
+      });
+
+      // Check eventueel ook ESPN scoreboard leaders als boxscore nog niet is opengeklapt
+      if (game.scoreboardLeaders) {
+        [...(game.scoreboardLeaders.away || []), ...(game.scoreboardLeaders.home || [])].forEach(l => {
+          if (l.name && isPlayerFollowed(l.name) && !matched.includes(l.name)) {
+            matched.push(l.name);
+          }
+        });
+      }
+      return matched;
+    }
+
+    function isTeamFollowed(teamId) {
+      if (!teamId) return false;
+      return (appState.favoriteTeams || []).includes(teamId);
+    }
+
+    function toggleFollowTeam(teamId) {
+      if (!teamId) return;
+      const list = [...(appState.favoriteTeams || [])];
+      const idx = list.indexOf(teamId);
+      const team = getTeamById(teamId);
+      const teamLabel = team ? team.name : teamId;
+
+      if (idx === -1) {
+        list.push(teamId);
+        showToast(`${teamLabel} vastgepind als favoriet team.`);
+      } else {
+        list.splice(idx, 1);
+        showToast(`${teamLabel} verwijderd uit favoriete teams.`);
+      }
+
+      appState.favoriteTeams = list;
+      saveState();
+      renderSettingsLists();
+      renderGames();
+    }
+
+    function addFavoritePlayer(nameInput) {
+      const cleanName = (nameInput || '').trim();
+      if (!cleanName) return;
+      const normIncoming = normalizePlayerName(cleanName);
+      const exists = (appState.favoritePlayers || []).some(p => normalizePlayerName(p) === normIncoming);
+      if (exists) {
+        showToast(`${cleanName} staat al in je favoriete spelers.`);
+        return;
+      }
+      appState.favoritePlayers = [...(appState.favoritePlayers || []), cleanName];
+      saveState();
+      renderSettingsLists();
+      renderGames();
+      showToast(`${cleanName} toegevoegd aan favoriete spelers.`);
+    }
+
+    function removeFavoritePlayer(name) {
+      appState.favoritePlayers = (appState.favoritePlayers || []).filter(p => p !== name);
+      saveState();
+      renderSettingsLists();
+      renderGames();
+      showToast(`${name} verwijderd uit favoriete spelers.`);
     }
 
     /* === UNIVERSELE RSS PROXY HELPER === */
@@ -1849,6 +2498,7 @@
         away: { id: matched.away.id, name: matched.away.name, record: 'NBA', score: synthetic.awayScore },
         home: { id: matched.home.id, name: matched.home.name, record: 'NBA', score: synthetic.homeScore },
         status: 'Final · YouTube Recap',
+        statusState: 'post',
         arena: sourceLabel,
         tipoff: timeFormatted,
         durationRecap: 'Full Recap Video',
@@ -1897,10 +2547,560 @@
     }
 
     function enrichGameWithBadges(game) {
+      if (!isGameFinished(game)) {
+        return {
+          ...game,
+          mustWatchBadges: [],
+          instantClassics: []
+        };
+      }
+      const newBadges = analyzeMustWatchBadges(game);
+      const oldBadges = detectInstantClassics(game.rawTitle || '', game.teaser || '');
+      const hasOvertime = newBadges.some(b => b.id === 'overtime');
+      const hasBigPerf = newBadges.some(b => b.id === 'performance');
+
+      const combined = [];
+      const seenLabels = new Set();
+      [...newBadges, ...oldBadges].forEach(b => {
+        if (hasOvertime && b.id === 'ot-thriller') return;
+        if (hasBigPerf && b.id === 'fifty-pt') return;
+        if (!seenLabels.has(b.label)) {
+          seenLabels.add(b.label);
+          combined.push(b);
+        }
+      });
+
       return {
         ...game,
-        instantClassics: detectInstantClassics(game.rawTitle, game.teaser)
+        mustWatchBadges: combined,
+        instantClassics: combined
       };
+    }
+
+    /* === ESPN SCOREBOARD & BOXSCORE API + YOUTUBE RSS KOPPELING === */
+    const ESPN_ABBR_ALIASES = {
+      NY: 'NYK',
+      SA: 'SAS',
+      GS: 'GSW',
+      NO: 'NOP',
+      WSH: 'WAS',
+      UTAH: 'UTA',
+      UTH: 'UTA',
+      PHO: 'PHX',
+      NJ: 'BKN',
+      SEA: 'OKC'
+    };
+
+    function mapEspnTeam(competitor) {
+      const teamObj = competitor?.team || {};
+      const rawAbbr = String(teamObj.abbreviation || '').toUpperCase().trim();
+      const mappedId = ESPN_ABBR_ALIASES[rawAbbr] || rawAbbr;
+      const byId = getTeamById(mappedId);
+      if (byId) return byId;
+
+      const displayLower = String(teamObj.displayName || '').toLowerCase();
+      const byName = NBA_TEAMS.find(t =>
+        t.name.toLowerCase() === displayLower ||
+        t.aliases.some(alias => displayLower.includes(alias))
+      );
+      if (byName) return byName;
+
+      return { id: mappedId || 'NBA', name: teamObj.displayName || mappedId || 'NBA Team' };
+    }
+
+    async function fetchJsonWithCorsFallback(url, timeoutMs = 5200) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (res.ok) {
+          const json = await res.json();
+          clearTimeout(timer);
+          return json;
+        }
+      } catch (_) {}
+
+      try {
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+        const res2 = await fetch(proxyUrl, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
+        return await res2.json();
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
+    function parseEspnQuartersFromCompetitors(awayComp, homeComp, awayScore, homeScore) {
+      const awayLines = Array.isArray(awayComp?.linescores) ? awayComp.linescores : [];
+      const homeLines = Array.isArray(homeComp?.linescores) ? homeComp.linescores : [];
+      const count = Math.max(awayLines.length, homeLines.length);
+      if (count === 0) return null;
+
+      const labels = [];
+      const awayVals = [];
+      const homeVals = [];
+
+      for (let i = 0; i < count; i++) {
+        labels.push(i < 4 ? `Q${i + 1}` : (i === 4 ? 'OT' : `${i - 3}OT`));
+        awayVals.push(awayLines[i]?.value ?? '-');
+        homeVals.push(homeLines[i]?.value ?? '-');
+      }
+      labels.push('T');
+      awayVals.push(Number.isFinite(awayScore) ? awayScore : '-');
+      homeVals.push(Number.isFinite(homeScore) ? homeScore : '-');
+
+      return { labels, away: awayVals, home: homeVals };
+    }
+
+    function parseEspnScoreboardLeaders(comp) {
+      const leaders = Array.isArray(comp?.leaders) ? comp.leaders : [];
+      const out = [];
+      ['points', 'rebounds', 'assists'].forEach(statKey => {
+        const cat = leaders.find(l => l.name === statKey);
+        const top = cat?.leaders?.[0];
+        if (!top) return;
+        out.push({
+          statKey,
+          label: statKey === 'points' ? 'PTS' : statKey === 'rebounds' ? 'REB' : 'AST',
+          name: top.athlete?.displayName || top.athlete?.shortName || 'Onbekend',
+          shortName: top.athlete?.shortName || top.athlete?.displayName || 'Onbekend',
+          value: Number(top.value) || 0,
+          displayValue: top.displayValue || String(top.value ?? '-')
+        });
+      });
+      return out;
+    }
+
+    function parseEspnEventToGame(event, rssGames, channelLabel) {
+      const comp = event?.competitions?.[0];
+      if (!comp) return null;
+      const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+      const awayComp = competitors.find(c => c.homeAway === 'away') || competitors[1];
+      const homeComp = competitors.find(c => c.homeAway === 'home') || competitors[0];
+      if (!awayComp || !homeComp) return null;
+
+      const awayTeam = mapEspnTeam(awayComp);
+      const homeTeam = mapEspnTeam(homeComp);
+      const statusType = comp.status?.type || event.status?.type || {};
+      const statusState = statusType.state || 'pre'; // 'pre' | 'in' | 'post'
+
+      const awayScore = awayComp.score !== undefined && awayComp.score !== '' ? Number(awayComp.score) : null;
+      const homeScore = homeComp.score !== undefined && homeComp.score !== '' ? Number(homeComp.score) : null;
+
+      const eventDate = event.date ? new Date(event.date) : null;
+      const localTipoff = eventDate && !Number.isNaN(eventDate.getTime())
+        ? eventDate.toLocaleTimeString('nl-BE', { timeZone: APP_TIMEZONE, hour: '2-digit', minute: '2-digit' })
+        : 'TBD';
+
+      let statusLabel = statusType.shortDetail || 'Gepland';
+      if (statusState === 'pre') {
+        statusLabel = `Tip-off ${localTipoff}`;
+      } else if (statusState === 'in') {
+        statusLabel = `LIVE · ${statusType.shortDetail || 'Bezig'}`;
+      } else if (statusState === 'post') {
+        statusLabel = statusType.shortDetail || 'Final';
+      }
+
+      const awayLeaders = parseEspnScoreboardLeaders(awayComp);
+      const homeLeaders = parseEspnScoreboardLeaders(homeComp);
+
+      const awayPtsL = awayLeaders.find(l => l.statKey === 'points');
+      const homePtsL = homeLeaders.find(l => l.statKey === 'points');
+      const topPerformersSpoiler = (awayPtsL || homePtsL)
+        ? [
+            awayPtsL ? `${awayPtsL.shortName}: ${awayPtsL.displayValue} PTS` : null,
+            homePtsL ? `${homePtsL.shortName}: ${homePtsL.displayValue} PTS` : null
+          ].filter(Boolean).join(' · ')
+        : `${awayTeam.name} @ ${homeTeam.name}`;
+
+      // Verzamel ALLE bijpassende YouTube recaps uit de geladen RSS-feeds (korte + langere edities)
+      const rawMatchedRecaps = (rssGames || []).filter(r => {
+        const samePair =
+          (r.away.id === awayTeam.id && r.home.id === homeTeam.id) ||
+          (r.away.id === homeTeam.id && r.home.id === awayTeam.id);
+        if (!samePair) return false;
+        if (!eventDate || !r.pubTimestamp) return true;
+        const diffHours = (r.pubTimestamp - eventDate.getTime()) / 3600000;
+        return diffHours >= -12 && diffHours <= 48;
+      });
+
+      const recapsMap = new Map();
+      rawMatchedRecaps.forEach(r => {
+        if (!r.youtubeVideoId || recapsMap.has(r.youtubeVideoId)) return;
+        const meta = classifyRecapVideo(r.rawTitle, r.sourceLabel);
+        recapsMap.set(r.youtubeVideoId, {
+          videoId: r.youtubeVideoId,
+          title: r.rawTitle,
+          sourceLabel: r.sourceLabel || channelLabel,
+          ...meta
+        });
+      });
+
+      const typeRank = { recap: 1, condensed: 2, extended: 3, clutch: 4 };
+      const recaps = Array.from(recapsMap.values()).sort((a, b) => (typeRank[a.type] || 9) - (typeRank[b.type] || 9));
+      const primaryRecap = recaps[0] || null;
+      const parsedQuarters = parseEspnQuartersFromCompetitors(awayComp, homeComp, awayScore, homeScore);
+
+      return {
+        id: `espn-${event.id}`,
+        espnEventId: String(event.id),
+        sourceLabel: primaryRecap ? `${primaryRecap.sourceLabel} + ESPN` : 'NBA Scoreboard (ESPN)',
+        rawTitle: primaryRecap ? primaryRecap.title : `${awayTeam.name} @ ${homeTeam.name} (${statusLabel})`,
+        away: {
+          id: awayTeam.id,
+          name: awayTeam.name,
+          record: awayComp.records?.[0]?.summary || 'NBA',
+          score: awayScore ?? '-'
+        },
+        home: {
+          id: homeTeam.id,
+          name: homeTeam.name,
+          record: homeComp.records?.[0]?.summary || 'NBA',
+          score: homeScore ?? '-'
+        },
+        status: statusLabel,
+        statusState,
+        arena: comp.venue?.fullName
+          ? `${comp.venue.fullName}${comp.venue.address?.city ? ', ' + comp.venue.address.city : ''}`
+          : 'NBA Arena',
+        tipoff: localTipoff,
+        durationRecap: recaps.length > 1
+          ? `${recaps.length} recap-versies beschikbaar`
+          : (primaryRecap ? primaryRecap.label : (statusState === 'post' ? 'Boxscore beschikbaar' : 'Nog niet gespeeld')),
+        teaser: primaryRecap
+          ? primaryRecap.title.replace(/\|/g, '·')
+          : (statusState === 'pre'
+              ? `Aankomend duel om ${localTipoff} (Belgische tijd).`
+              : `${awayTeam.name} op bezoek bij ${homeTeam.name}.`),
+        spoilerSafeTeaser: statusState === 'pre'
+          ? `Aankomend duel om ${localTipoff} (Belgische tijd).`
+          : `${awayTeam.name} op bezoek bij ${homeTeam.name}${primaryRecap ? ` · Recap via ${primaryRecap.sourceLabel}` : ''}.`,
+        youtubeVideoId: primaryRecap ? primaryRecap.videoId : null,
+        recaps,
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${awayTeam.name} ${homeTeam.name} full game highlights ${selectedDateStr}`)}`,
+        topPerformersSpoiler,
+        scoreboardLeaders: { away: awayLeaders, home: homeLeaders },
+        boxscoreDetailedLoaded: false,
+        boxscore: {
+          quarters: parsedQuarters || { labels: ['Q1', 'Q2', 'Q3', 'Q4', 'T'], away: ['-', '-', '-', '-', awayScore ?? '-'], home: ['-', '-', '-', '-', homeScore ?? '-'] },
+          awayPlayers: [],
+          homePlayers: []
+        },
+        isEspnGame: true
+      };
+    }
+
+    async function fetchEspnRawScoreboardYyyymmdd(yyyymmdd) {
+      const cacheKey = `scoreboard_${yyyymmdd}`;
+      const cached = getCachedData(cacheKey);
+      if (cached) {
+        addDebugLog('Scoreboard', `Cache hit voor ${yyyymmdd} (${cached.events?.length || 0} duels)`, true);
+        return cached;
+      }
+
+      const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${yyyymmdd}`;
+      const json = await fetchJsonWithCorsFallback(url, 5500);
+      const events = Array.isArray(json?.events) ? json.events : [];
+
+      const hasLive = events.some(ev => ev?.competitions?.[0]?.status?.type?.state === 'in');
+      const allPost = events.length > 0 && events.every(ev => ev?.competitions?.[0]?.status?.type?.state === 'post');
+      const ttlMs = hasLive ? 120 * 1000 : (allPost ? 6 * 3600 * 1000 : 15 * 60 * 1000);
+
+      setCachedData(cacheKey, json, ttlMs);
+      addDebugLog('Scoreboard', `ESPN opgehaald voor ${yyyymmdd}: ${events.length} duels`, true);
+      return json;
+    }
+
+    async function fetchEspnScoreboardForDate(belgianDateStr) {
+      const targetDate = belgianDateStr || getDefaultBrusselsDateStr();
+      const prevUsDate = shiftIsoDate(targetDate, -1).replace(/-/g, '');
+      const sameUsDate = targetDate.replace(/-/g, '');
+
+      // Een speeldag in Belgische tijd (00:00 - 23:59 Europe/Brussels) combineert
+      // Amerikaanse nachtduels van gisteren (00:00 - 05:30 BE) met avondduels van vandaag (18:00 - 23:59 BE).
+      const [prevJson, currJson] = await Promise.all([
+        fetchEspnRawScoreboardYyyymmdd(prevUsDate).catch(() => null),
+        fetchEspnRawScoreboardYyyymmdd(sameUsDate).catch(() => null)
+      ]);
+
+      if (!prevJson && !currJson) {
+        throw new Error('ESPN Scoreboard niet bereikbaar');
+      }
+
+      const combinedEvents = [];
+      const seenEventIds = new Set();
+
+      [...(prevJson?.events || []), ...(currJson?.events || [])].forEach(ev => {
+        if (!ev || !ev.id || seenEventIds.has(ev.id)) return;
+        seenEventIds.add(ev.id);
+
+        if (ev.date) {
+          const dt = new Date(ev.date);
+          if (!Number.isNaN(dt.getTime()) && getBrusselsIsoDateFromDate(dt) !== targetDate) {
+            return;
+          }
+        }
+        combinedEvents.push(ev);
+      });
+
+      combinedEvents.sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0));
+      addDebugLog('Scoreboard', `Belgische dag ${targetDate}: ${combinedEvents.length} duels`, true);
+      return { events: combinedEvents };
+    }
+
+    function parseEspnSummaryBoxscore(summaryJson, game) {
+      const comp = summaryJson?.header?.competitions?.[0];
+      const competitors = comp?.competitors || [];
+      const awayComp = competitors.find(c => c.homeAway === 'away');
+      const homeComp = competitors.find(c => c.homeAway === 'home');
+
+      const awayScore = awayComp?.score !== undefined && awayComp?.score !== '' ? Number(awayComp.score) : game.away.score;
+      const homeScore = homeComp?.score !== undefined && homeComp?.score !== '' ? Number(homeComp.score) : game.home.score;
+      const parsedQuarters = parseEspnQuartersFromCompetitors(awayComp, homeComp, awayScore, homeScore);
+
+      const boxPlayersGroups = Array.isArray(summaryJson?.boxscore?.players) ? summaryJson.boxscore.players : [];
+
+      const extractRoster = (teamId, fallbackAbbr) => {
+        const group = boxPlayersGroups.find(g => {
+          const abbr = String(g.team?.abbreviation || '').toUpperCase();
+          const mapped = ESPN_ABBR_ALIASES[abbr] || abbr;
+          return mapped === teamId || abbr === fallbackAbbr;
+        });
+        const statBlock = group?.statistics?.[0];
+        if (!statBlock || !Array.isArray(statBlock.labels) || !Array.isArray(statBlock.athletes)) return [];
+
+        const labels = statBlock.labels.map(l => String(l).toUpperCase());
+        const idxMap = {
+          min: labels.indexOf('MIN'),
+          pts: labels.indexOf('PTS'),
+          reb: labels.indexOf('REB'),
+          ast: labels.indexOf('AST'),
+          stl: labels.indexOf('STL'),
+          blk: labels.indexOf('BLK'),
+          fg: labels.indexOf('FG'),
+          threePt: labels.indexOf('3PT')
+        };
+
+        const readStat = (statsArr, idx, fallback = '-') => (idx >= 0 && statsArr[idx] !== undefined ? statsArr[idx] : fallback);
+
+        return statBlock.athletes
+          .filter(a => !a.didNotPlay)
+          .map(a => {
+            const s = Array.isArray(a.stats) ? a.stats : [];
+            return {
+              name: a.athlete?.displayName || a.athlete?.shortName || 'Speler',
+              shortName: a.athlete?.shortName || a.athlete?.displayName || 'Speler',
+              pos: a.athlete?.position?.abbreviation || '-',
+              starter: Boolean(a.starter),
+              min: readStat(s, idxMap.min, '0'),
+              pts: Number(readStat(s, idxMap.pts, 0)) || 0,
+              reb: Number(readStat(s, idxMap.reb, 0)) || 0,
+              ast: Number(readStat(s, idxMap.ast, 0)) || 0,
+              stl: Number(readStat(s, idxMap.stl, 0)) || 0,
+              blk: Number(readStat(s, idxMap.blk, 0)) || 0,
+              fg: readStat(s, idxMap.fg, '-'),
+              threePt: readStat(s, idxMap.threePt, '-')
+            };
+          })
+          .sort((a, b) => b.pts - a.pts || b.reb - a.reb);
+      };
+
+      const awayPlayers = extractRoster(game.away.id, game.away.id);
+      const homePlayers = extractRoster(game.home.id, game.home.id);
+
+      return {
+        awayScore,
+        homeScore,
+        quarters: parsedQuarters || game.boxscore.quarters,
+        awayPlayers,
+        homePlayers
+      };
+    }
+
+    async function fetchEspnBoxscoreIfNeeded(gameId, forceRefresh = false) {
+      const game = getGameById(gameId);
+      if (!game || !game.espnEventId) return;
+      if (game.boxscoreDetailedLoaded && game.statusState !== 'in' && !forceRefresh) return;
+
+      const boxState = expandedBoxscoreMap[gameId] || { open: true, teamSide: 'away' };
+      expandedBoxscoreMap[gameId] = { ...boxState, open: true, loading: true, error: null };
+      renderGames();
+
+      const cacheKey = `boxscore_${game.espnEventId}`;
+      try {
+        let summaryJson = !forceRefresh ? getCachedData(cacheKey) : null;
+        if (!summaryJson) {
+          const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(game.espnEventId)}`;
+          summaryJson = await fetchJsonWithCorsFallback(url, 6000);
+          const ttlMs = game.statusState === 'in' ? 90 * 1000 : 24 * 3600 * 1000;
+          setCachedData(cacheKey, summaryJson, ttlMs);
+        }
+
+        const parsed = parseEspnSummaryBoxscore(summaryJson, game);
+        const idx = activeGames.findIndex(g => g.id === gameId);
+        if (idx !== -1) {
+          const updated = enrichGameWithBadges({
+            ...activeGames[idx],
+            away: { ...activeGames[idx].away, score: parsed.awayScore },
+            home: { ...activeGames[idx].home, score: parsed.homeScore },
+            boxscoreDetailedLoaded: true,
+            boxscore: {
+              quarters: parsed.quarters,
+              awayPlayers: parsed.awayPlayers,
+              homePlayers: parsed.homePlayers
+            }
+          });
+          activeGames[idx] = updated;
+        }
+        expandedBoxscoreMap[gameId] = { ...expandedBoxscoreMap[gameId], loading: false, error: null };
+      } catch (err) {
+        addDebugLog('Boxscore', `Kon boxscore voor ${game.espnEventId} niet laden: ${err.message || err}`, false);
+        expandedBoxscoreMap[gameId] = {
+          ...expandedBoxscoreMap[gameId],
+          loading: false,
+          error: 'Kon uitgebreide spelersstatistieken tijdelijk niet ophalen (offline of proxy-limiet).'
+        };
+      }
+      renderGames();
+    }
+
+    /* === RECAP-CLASSIFICATIE & MULTI-RECAP COLLECTIE (DEEL 3) === */
+    function classifyRecapVideo(title, sourceLabel = '') {
+      const t = `${title || ''}`;
+      if (/\bextended\b|all possessions|every play|2[0-9]\s*min|3[0-9]\s*min|4[0-9]\s*min/i.test(t)) {
+        return { type: 'extended', label: 'Extended (~25m+)', shortBadge: '~25m+' };
+      }
+      if (/\bcondensed\b|1[2-9]\s*min/i.test(t)) {
+        return { type: 'condensed', label: 'Condensed (~15m)', shortBadge: '~15m' };
+      }
+      if (/last\s*\d+\s*min|final\s*\d+\s*min|\bending\b|\bclutch\b|buzzer[- ]?beater/i.test(t)) {
+        return { type: 'clutch', label: 'Slotfase (~5m)', shortBadge: '~5m' };
+      }
+      const isAltChannel = sourceLabel && !/nba official/i.test(sourceLabel);
+      return {
+        type: 'recap',
+        label: isAltChannel ? `Recap · ${sourceLabel}` : 'Recap (~10m)',
+        shortBadge: '~10m'
+      };
+    }
+
+    function getGameRecaps(game) {
+      if (!game) return [];
+      if (Array.isArray(game.recaps) && game.recaps.length > 0) return game.recaps;
+      if (game.youtubeVideoId) {
+        const meta = classifyRecapVideo(game.rawTitle || game.durationRecap || '', game.sourceLabel || '');
+        return [{
+          videoId: game.youtubeVideoId,
+          title: game.rawTitle || `${game.away.name} @ ${game.home.name}`,
+          sourceLabel: game.sourceLabel || 'NBA YouTube',
+          ...meta
+        }];
+      }
+      return [];
+    }
+
+    function parseRssItemToGame(item, idx, sourceLabel) {
+      const title = item.title || '';
+      const isHighlight = /(highlight|recap|full game|extended|condensed|ending|vs\.?|at\s)/i.test(title);
+      if (!isHighlight) return null;
+
+      const matched = matchTeamsFromTitle(title);
+      if (!matched) return null;
+
+      const videoId = extractYouTubeId(item.link || item.guid);
+      if (!videoId) return null;
+
+      const pubDate = item.pubDate ? new Date(item.pubDate) : new Date();
+      const pubTimestamp = Number.isNaN(pubDate.getTime()) ? null : pubDate.getTime();
+      const timeFormatted = Number.isNaN(pubDate.getTime())
+        ? 'Recent'
+        : pubDate.toLocaleDateString('nl-NL', { day: '2-digit', month: 'short' });
+
+      const synthetic = buildSyntheticBoxscore(matched.away, matched.home, idx + 1);
+      const topAway = synthetic.boxscore.awayPlayers[0];
+      const topHome = synthetic.boxscore.homePlayers[0];
+      const recapMeta = classifyRecapVideo(title, sourceLabel);
+
+      return {
+        id: `rss-${videoId}`,
+        sourceLabel: sourceLabel,
+        rawTitle: title,
+        pubTimestamp,
+        away: { id: matched.away.id, name: matched.away.name, record: 'NBA', score: synthetic.awayScore },
+        home: { id: matched.home.id, name: matched.home.name, record: 'NBA', score: synthetic.homeScore },
+        status: 'Final · YouTube Recap',
+        statusState: 'post',
+        arena: sourceLabel,
+        tipoff: timeFormatted,
+        durationRecap: recapMeta.label,
+        teaser: title.replace(/\|/g, '·'),
+        youtubeVideoId: videoId,
+        recaps: [{
+          videoId,
+          title,
+          sourceLabel,
+          ...recapMeta
+        }],
+        topPerformersSpoiler: `${topAway.name}: ${topAway.pts} PTS · ${topHome.name}: ${topHome.pts} PTS`,
+        boxscore: synthetic.boxscore,
+        isLiveRss: true
+      };
+    }
+
+    function getAllYoutubeChannelsMap() {
+      const map = { ...DEFAULT_YOUTUBE_CHANNELS };
+      (appState.customYoutubeChannels || []).forEach(ch => {
+        map[ch.id] = {
+          id: ch.id,
+          label: ch.name,
+          channelId: ch.channelId,
+          rssUrl: `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(ch.channelId)}`
+        };
+      });
+      return map;
+    }
+
+    function populateFeedSourceSelector() {
+      const select = document.getElementById('feed-source-selector');
+      const channels = getAllYoutubeChannelsMap();
+      select.innerHTML = '';
+
+      Object.values(channels).forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.id;
+        opt.textContent = `YouTube RSS: ${ch.label}`;
+        select.appendChild(opt);
+      });
+
+      const demoOpt = document.createElement('option');
+      demoOpt.value = 'demo';
+      demoOpt.textContent = 'Offline NBA Recaps (4 Classics)';
+      select.appendChild(demoOpt);
+
+      if (!channels[appState.feedSource] && appState.feedSource !== 'demo') {
+        appState.feedSource = 'nba';
+      }
+      select.value = appState.feedSource || 'nba';
+    }
+
+    async function fetchChannelRssGames(channel, forceRefresh = false) {
+      const rssCacheKey = `yt_rss_${channel.id}`;
+      const cachedRss = !forceRefresh ? getCachedData(rssCacheKey) : null;
+      if (cachedRss) return cachedRss;
+      const data = await fetchRssViaProxy(channel.rssUrl, 4800);
+      const parsed = [];
+      const seenIds = new Set();
+      (data.items || []).forEach((item, idx) => {
+        const game = parseRssItemToGame(item, idx, channel.label);
+        if (game && !seenIds.has(game.id)) {
+          seenIds.add(game.id);
+          parsed.push(game);
+        }
+      });
+      setCachedData(rssCacheKey, parsed, 15 * 60 * 1000);
+      return parsed;
     }
 
     async function loadGamesFeed(showFeedback = false) {
@@ -1908,11 +3108,17 @@
       const statusEl = document.getElementById('feed-status-text');
       const refreshIcon = document.getElementById('refresh-spinner-icon');
 
+      if (!selectedDateStr) selectedDateStr = getDefaultNbaDateStr();
+      updateDatePickerUi();
+
       refreshIcon.classList.add('animate-spin');
 
       if (source === 'demo') {
-        activeGames = FALLBACK_NBA_GAMES.map(enrichGameWithBadges);
-        statusEl.textContent = 'Offline NBA Recaps · 4 Echte YouTube Highlights';
+        activeGames = FALLBACK_NBA_GAMES.map(g => enrichGameWithBadges({
+          ...g,
+          recaps: getGameRecaps(g)
+        }));
+        statusEl.textContent = 'Offline NBA Recaps · 4 Echte YouTube Highlights (Demo)';
         refreshIcon.classList.remove('animate-spin');
         renderGames();
         renderWatchlist();
@@ -1921,37 +3127,65 @@
       }
 
       const channels = getAllYoutubeChannelsMap();
-      const channel = channels[source] || DEFAULT_YOUTUBE_CHANNELS.nba;
+      const primaryChannel = channels[source] || DEFAULT_YOUTUBE_CHANNELS.nba;
+      const orderedChannels = [
+        primaryChannel,
+        ...Object.values(channels).filter(ch => ch.id !== primaryChannel.id)
+      ];
 
-      try {
-        const data = await fetchRssViaProxy(channel.rssUrl, 4800);
-        const parsedGames = [];
-        const seenIds = new Set();
+      // Haal alle geconfigureerde YouTube RSS-kanalen + ESPN Dagschema parallel op (met 15m TTL cache)
+      const rssPromise = Promise.all(
+        orderedChannels.map(ch => fetchChannelRssGames(ch, showFeedback).catch(() => []))
+      ).then(results => results.flat());
 
-        data.items.forEach((item, idx) => {
-          const game = parseRssItemToGame(item, idx, channel.label);
-          if (game && !seenIds.has(game.id)) {
-            seenIds.add(game.id);
-            parsedGames.push(game);
+      const scoreboardPromise = fetchEspnScoreboardForDate(selectedDateStr).catch(err => {
+        addDebugLog('Scoreboard', `ESPN fout: ${err.message || err}`, false);
+        return null;
+      });
+
+      const [rssGames, scoreboardJson] = await Promise.all([rssPromise, scoreboardPromise]);
+      refreshIcon.classList.remove('animate-spin');
+
+      const dutchDate = formatDutchSlateDate(selectedDateStr);
+
+      if (scoreboardJson && Array.isArray(scoreboardJson.events)) {
+        const espnGames = scoreboardJson.events
+          .map(ev => parseEspnEventToGame(ev, rssGames, primaryChannel.label))
+          .filter(Boolean)
+          .map(enrichGameWithBadges);
+
+        activeGames = espnGames;
+        const totalRecaps = espnGames.reduce((sum, g) => sum + (g.recaps ? g.recaps.length : 0), 0);
+        statusEl.textContent = `${dutchDate} · ${espnGames.length} NBA wedstrijden (${totalRecaps} recaps gekoppeld)`;
+        if (showFeedback) {
+          showToast(`${espnGames.length} wedstrijden geladen voor ${dutchDate}.`);
+        }
+      } else if (rssGames.length > 0) {
+        // Groepeer losse RSS-items per matchup als ESPN offline is
+        const grouped = new Map();
+        rssGames.forEach(item => {
+          const pairKey = [item.away.id, item.home.id].sort().join('-');
+          if (!grouped.has(pairKey)) {
+            grouped.set(pairKey, { ...item, recaps: [...(item.recaps || [])] });
+          } else {
+            const existing = grouped.get(pairKey);
+            (item.recaps || []).forEach(r => {
+              if (!existing.recaps.some(er => er.videoId === r.videoId)) {
+                existing.recaps.push(r);
+              }
+            });
           }
         });
-
-        refreshIcon.classList.remove('animate-spin');
-
-        if (parsedGames.length > 0) {
-          activeGames = parsedGames.slice(0, 8).map(enrichGameWithBadges);
-          statusEl.textContent = `Live YouTube RSS · ${channel.label} (${activeGames.length} recaps)`;
-          if (showFeedback) showToast(`${activeGames.length} actuele recaps geladen via ${channel.label}.`);
-        } else {
-          activeGames = FALLBACK_NBA_GAMES.map(enrichGameWithBadges);
-          statusEl.textContent = `${channel.label} · Fallback naar actuele NBA recaps`;
-          if (showFeedback) showToast('Geen recente volledige recaps in feed — fallback recaps actief.');
-        }
-      } catch (err) {
-        refreshIcon.classList.remove('animate-spin');
-        activeGames = FALLBACK_NBA_GAMES.map(enrichGameWithBadges);
+        activeGames = Array.from(grouped.values()).map(enrichGameWithBadges);
+        statusEl.textContent = `Live YouTube RSS · ${primaryChannel.label} (${activeGames.length} matchups)`;
+        if (showFeedback) showToast(`${activeGames.length} matchups geladen via ${primaryChannel.label}.`);
+      } else {
+        activeGames = FALLBACK_NBA_GAMES.map(g => enrichGameWithBadges({
+          ...g,
+          recaps: getGameRecaps(g)
+        }));
         statusEl.textContent = 'Fallback Actief · 4 Echte NBA Recaps';
-        if (showFeedback) showToast('Externe RSS tijdelijk onbereikbaar — fallback NBA recaps geladen.');
+        if (showFeedback) showToast('Externe feeds tijdelijk onbereikbaar — fallback recaps geladen.');
       }
 
       renderGames();
@@ -2029,7 +3263,7 @@
         // 3. Merge Audio en YouTube video's per aflevering
         const usedYtIds = new Set();
 
-        audioItems.slice(0, 10).forEach((item, idx) => {
+        audioItems.forEach((item, idx) => {
           const audioKey = normalizeEpisodeMatchKey(item.title);
           const matchedYt = youtubeItems.find(yt => {
             const ytKey = normalizeEpisodeMatchKey(yt.title);
@@ -2056,7 +3290,7 @@
         });
 
         // Voeg eventuele video-only afleveringen toe die nog niet gekoppeld waren
-        youtubeItems.slice(0, 10).forEach((yt, idx) => {
+        youtubeItems.forEach((yt, idx) => {
           if (usedYtIds.has(yt.videoId)) return;
           const pub = yt.pubDate ? new Date(yt.pubDate) : null;
           const dateStr = pub && !Number.isNaN(pub.getTime())
@@ -2190,30 +3424,21 @@
 
       theaterModeType = 'podcast';
       currentTheaterGameId = null;
+      currentTheaterVideoId = ep.youtubeVideoId;
       isTheaterMuted = false;
       updateTheaterMuteButton();
 
-      const modal = document.getElementById('theater-modal');
       document.getElementById('theater-title').textContent = ep.title;
-      document.getElementById('theater-source-badge').textContent = `${ep.showName} · YouTube Video`;
+      document.getElementById('theater-pip-title').textContent = ep.title;
+      document.getElementById('theater-source-badge').textContent = `${ep.showName} · 1080p voorkeur`;
       document.getElementById('theater-mode-subtitle').textContent = 'Podcast Theater Modus';
       document.getElementById('theater-footer-hint').textContent = 'Sluit automatisch zodra de YouTube-aflevering is afgelopen.';
       document.getElementById('theater-external-link').href = `https://www.youtube.com/watch?v=${ep.youtubeVideoId}`;
       document.getElementById('theater-fallback-overlay').classList.add('hidden');
+      renderTheaterRecapSwitcher(null, ep.youtubeVideoId);
 
-      currentTheaterFullscreen = appState.tvMode || window.innerWidth >= 1920;
-      modal.classList.toggle('is-tv-fullscreen', currentTheaterFullscreen);
-      document.getElementById('theater-fs-label').textContent = currentTheaterFullscreen ? 'Standaard Formaat' : 'TV Fullscreen';
-
-      modal.classList.remove('hidden');
-      document.body.classList.add('modal-open');
-
+      showTheaterDockAndScroll();
       mountYouTubePlayer(ep.youtubeVideoId);
-
-      setTimeout(() => {
-        const closeBtn = document.getElementById('theater-close-btn');
-        if (closeBtn) closeBtn.focus();
-      }, 60);
     }
 
     function updateMiniPlayerPlayState(isPlaying) {
@@ -2370,7 +3595,68 @@
       return match ? match[0] : trimmed;
     }
 
+    function populateFavoriteTeamSelect() {
+      const select = document.getElementById('fav-team-add-select');
+      if (!select) return;
+      select.innerHTML = '';
+
+      ['Eastern Conference', 'Western Conference'].forEach(conf => {
+        const group = document.createElement('optgroup');
+        group.label = conf;
+        NBA_TEAMS.filter(t => t.conf === conf).forEach(team => {
+          const opt = document.createElement('option');
+          opt.value = team.id;
+          opt.textContent = `${team.id} — ${team.name}`;
+          group.appendChild(opt);
+        });
+        select.appendChild(group);
+      });
+    }
+
     function renderSettingsLists() {
+      // 1. Favoriete NBA-teams chips
+      const favTeamsContainer = document.getElementById('favorite-teams-chips');
+      const favTeams = appState.favoriteTeams || [];
+      if (favTeamsContainer) {
+        favTeamsContainer.innerHTML = favTeams.length === 0
+          ? `<span class="text-xs text-zinc-500">Nog geen favoriete teams vastgepind.</span>`
+          : favTeams.map(teamId => {
+              const team = getTeamById(teamId);
+              const label = team ? `${team.id} · ${team.name}` : teamId;
+              const accent = team ? team.accent : '#3B82F6';
+              return `
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#262626] border border-white/15 text-white">
+                  <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: ${accent};"></span>
+                  <span>${label}</span>
+                  <button type="button"
+                          data-dpad="settings"
+                          data-remove-fav-team="${teamId}"
+                          aria-label="Verwijder ${label} uit favoriete teams"
+                          class="text-zinc-400 hover:text-red-400 cursor-pointer pl-1">✕</button>
+                </span>
+              `;
+            }).join('');
+      }
+
+      // 2. Favoriete spelers chips
+      const favPlayersContainer = document.getElementById('favorite-players-chips');
+      const favPlayers = appState.favoritePlayers || [];
+      if (favPlayersContainer) {
+        favPlayersContainer.innerHTML = favPlayers.length === 0
+          ? `<span class="text-xs text-zinc-500">Nog geen favoriete spelers toegevoegd.</span>`
+          : favPlayers.map(playerName => `
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#262626] border border-white/15 text-white">
+                <span>★ ${playerName}</span>
+                <button type="button"
+                        data-dpad="settings"
+                        data-remove-fav-player="${playerName.replace(/"/g, '&quot;')}"
+                        aria-label="Verwijder ${playerName} uit favoriete spelers"
+                        class="text-zinc-400 hover:text-red-400 cursor-pointer pl-1">✕</button>
+              </span>
+            `).join('');
+      }
+
+      // 3. Custom YouTube-kanalen
       const ytList = document.getElementById('custom-youtube-list');
       const ytChannels = appState.customYoutubeChannels || [];
       ytList.innerHTML = ytChannels.length === 0
@@ -2429,7 +3715,7 @@
       const payload = {
         app: 'CourtSide Hub',
         exportedAt: new Date().toISOString(),
-        schemaVersion: 4,
+        schemaVersion: appState.schemaVersion || 5,
         state: appState
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -2457,17 +3743,7 @@
             throw new Error('Ongeldig backup-formaat');
           }
 
-          appState = {
-            ...structuredClone(DEFAULT_STATE),
-            ...incomingState,
-            revealedGameIds: Array.isArray(incomingState.revealedGameIds) ? incomingState.revealedGameIds : [],
-            watchedGameIds: Array.isArray(incomingState.watchedGameIds) ? incomingState.watchedGameIds : [],
-            watchLaterIds: Array.isArray(incomingState.watchLaterIds) ? incomingState.watchLaterIds : [],
-            customYoutubeChannels: Array.isArray(incomingState.customYoutubeChannels) ? incomingState.customYoutubeChannels : [],
-            podcastFeeds: Array.isArray(incomingState.podcastFeeds) && incomingState.podcastFeeds.length > 0
-              ? incomingState.podcastFeeds
-              : structuredClone(DEFAULT_PODCAST_FEEDS)
-          };
+          appState = migrateState(incomingState);
 
           saveState();
           populateTeamDropdown();
@@ -2634,6 +3910,8 @@
         localStorageUsage: getLocalStorageUsageText(),
         stateSummary: {
           favoriteTeam: appState.favoriteTeam || 'neutraal',
+          favoriteTeams: appState.favoriteTeams || [],
+          favoritePlayers: appState.favoritePlayers || [],
           globalSpoilersHidden: appState.globalSpoilersHidden,
           watchedCount: appState.watchedGameIds.length,
           watchLaterCount: appState.watchLaterIds.length,
@@ -2917,7 +4195,7 @@
       renderWatchlist();
     }
 
-    /* === YOUTUBE IFRAME THEATER & TV FULLSCREEN SPELER === */
+    /* === DOCKED YOUTUBE THEATER, FACADE, 1080p/720p & FLOATING MINI-PLAYER (DEEL 3) === */
     window.onYouTubeIframeAPIReady = function () {
       ytApiReady = true;
     };
@@ -2929,47 +4207,203 @@
       }
     }
 
-    function openTheaterPlayer(gameId) {
-      const game = getGameById(gameId);
-      if (!game) return;
+    function applyPreferredVideoQuality(player, badgePrefix = '') {
+      if (!player || typeof player.setPlaybackQuality !== 'function') return;
+      const badgeEl = document.getElementById('theater-source-badge');
+      const levels = typeof player.getAvailableQualityLevels === 'function'
+        ? player.getAvailableQualityLevels()
+        : [];
 
-      theaterModeType = 'game';
-      currentTheaterGameId = gameId;
-      isTheaterMuted = false;
-      updateTheaterMuteButton();
+      let targetQuality = 'hd1080';
+      let qualityText = '1080p voorkeur';
 
-      const modal = document.getElementById('theater-modal');
-      document.getElementById('theater-title').textContent = `${game.away.name} @ ${game.home.name} — Recap`;
-      document.getElementById('theater-source-badge').textContent = `${game.sourceLabel || 'NBA YouTube'} · 1080p voorkeur`;
-      document.getElementById('theater-mode-subtitle').textContent = 'Spoiler-vrije modus actief';
-      document.getElementById('theater-footer-hint').innerHTML = 'Sluit automatisch bij einde video (<code class="font-mono text-zinc-300">onStateChange === 0</code>), onthult score &amp; verwijdert uit wachtrij.';
-      document.getElementById('theater-external-link').href = `https://www.youtube.com/watch?v=${game.youtubeVideoId}`;
-      document.getElementById('theater-fallback-overlay').classList.add('hidden');
+      if (Array.isArray(levels) && levels.length > 0) {
+        if (levels.includes('hd1080')) {
+          targetQuality = 'hd1080';
+          qualityText = '1080p HD';
+        } else if (levels.includes('hd720')) {
+          targetQuality = 'hd720';
+          qualityText = '720p HD (fallback)';
+        } else {
+          targetQuality = levels[0];
+          qualityText = `${levels[0]} (auto)`;
+        }
+      }
+
+      try {
+        player.setPlaybackQuality(targetQuality);
+      } catch (_) {}
+
+      if (badgeEl) {
+        badgeEl.textContent = badgePrefix ? `${badgePrefix} · ${qualityText}` : qualityText;
+      }
+    }
+
+    function syncFloatingPipState(shouldFloat) {
+      const dockSection = document.getElementById('theater-dock-section');
+      const slot = document.getElementById('theater-dock-slot');
+      const shell = document.getElementById('theater-player-shell');
+      if (!dockSection || !slot || !shell) return;
+      if (dockSection.classList.contains('hidden')) {
+        isTheaterFloating = false;
+        shell.classList.remove('is-floating-pip');
+        slot.style.minHeight = '';
+        return;
+      }
+
+      if (currentTheaterFullscreen) {
+        isTheaterFloating = false;
+        shell.classList.remove('is-floating-pip');
+        slot.style.minHeight = '';
+        return;
+      }
+
+      if (shouldFloat && !isTheaterFloating) {
+        // Reserveer exacte hoogte van het dock-slot zodat de pagina niet verspringt
+        const rect = shell.getBoundingClientRect();
+        if (rect.height > 120) {
+          slot.style.minHeight = `${Math.round(rect.height)}px`;
+        }
+        isTheaterFloating = true;
+        shell.classList.add('is-floating-pip');
+      } else if (!shouldFloat && isTheaterFloating) {
+        isTheaterFloating = false;
+        shell.classList.remove('is-floating-pip');
+        slot.style.minHeight = '';
+      }
+    }
+
+    function setupTheaterScrollObserver() {
+      const slot = document.getElementById('theater-dock-slot');
+      if (!slot) return;
+      if (theaterDockObserver) {
+        theaterDockObserver.disconnect();
+        theaterDockObserver = null;
+      }
+
+      if ('IntersectionObserver' in window) {
+        theaterDockObserver = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          const dockOpen = !document.getElementById('theater-dock-section').classList.contains('hidden');
+          if (!dockOpen) return;
+          // Zodra het dock-slot uit beeld scrolt (omhoog voorbij de viewport), zweeft de speler rechtsonder
+          const scrolledPastTop = !entry.isIntersecting && entry.boundingClientRect.bottom < 80;
+          syncFloatingPipState(scrolledPastTop);
+        }, { threshold: [0, 0.15] });
+        theaterDockObserver.observe(slot);
+      }
+    }
+
+    function showTheaterDockAndScroll() {
+      const dockSection = document.getElementById('theater-dock-section');
+      const shell = document.getElementById('theater-player-shell');
 
       currentTheaterFullscreen = appState.tvMode || window.innerWidth >= 1920;
-      modal.classList.toggle('is-tv-fullscreen', currentTheaterFullscreen);
+      shell.classList.toggle('is-tv-fullscreen', currentTheaterFullscreen);
       document.getElementById('theater-fs-label').textContent = currentTheaterFullscreen ? 'Standaard Formaat' : 'TV Fullscreen';
 
-      modal.classList.remove('hidden');
-      document.body.classList.add('modal-open');
+      syncFloatingPipState(false);
+      dockSection.classList.remove('hidden');
 
-      mountYouTubePlayer(game.youtubeVideoId);
+      if (!currentTheaterFullscreen) {
+        dockSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setupTheaterScrollObserver();
 
       setTimeout(() => {
         const closeBtn = document.getElementById('theater-close-btn');
-        if (closeBtn) closeBtn.focus();
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
       }, 60);
     }
 
-    function mountYouTubePlayer(videoId) {
+    function renderTheaterRecapSwitcher(game, activeVideoId) {
+      const switcher = document.getElementById('theater-recap-switcher');
+      if (!switcher) return;
+      const recaps = game ? getGameRecaps(game) : [];
+      if (recaps.length <= 1) {
+        switcher.classList.add('hidden');
+        switcher.innerHTML = '';
+        return;
+      }
+
+      switcher.classList.remove('hidden');
+      switcher.classList.add('flex');
+      switcher.innerHTML = `
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mr-1">Kies versie:</span>
+        ${recaps.map(r => {
+          const isCurrent = r.videoId === activeVideoId;
+          return `
+            <button type="button"
+                    data-dpad="theater"
+                    data-switch-video-id="${r.videoId}"
+                    class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors"
+                    style="${isCurrent
+                      ? 'background-color: var(--team-accent); border-color: var(--team-accent); color: var(--team-accent-contrast);'
+                      : 'background-color: #1E1E1E; border-color: rgba(255,255,255,0.14); color: #D4D4D8;'}">
+              ▶ ${r.label}
+            </button>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function openTheaterPlayer(gameId, explicitVideoId = null) {
+      const game = getGameById(gameId);
+      if (!game) return;
+      const recaps = getGameRecaps(game);
+      const chosenRecap = explicitVideoId
+        ? (recaps.find(r => r.videoId === explicitVideoId) || recaps[0])
+        : recaps[0];
+
+      if (!chosenRecap || !chosenRecap.videoId) {
+        showToast('Nog geen YouTube recap in de RSS-feed gevonden voor dit duel.');
+        return;
+      }
+
+      theaterModeType = 'game';
+      currentTheaterGameId = gameId;
+      currentTheaterVideoId = chosenRecap.videoId;
+      isTheaterMuted = false;
+      updateTheaterMuteButton();
+
+      const titleText = `${game.away.name} @ ${game.home.name} — ${chosenRecap.label}`;
+      document.getElementById('theater-title').textContent = titleText;
+      document.getElementById('theater-pip-title').textContent = `${game.away.id} @ ${game.home.id} · ${chosenRecap.label}`;
+      document.getElementById('theater-source-badge').textContent = `${chosenRecap.sourceLabel || game.sourceLabel || 'NBA YouTube'} · 1080p voorkeur`;
+      document.getElementById('theater-mode-subtitle').textContent = 'Spoiler-vrije modus actief';
+      document.getElementById('theater-footer-hint').innerHTML = 'Scrol gerust omlaag voor boxscores: speler zweeft mee rechtsonder. Sluit bij einde (<code class="font-mono text-zinc-300">onStateChange === 0</code>).';
+      document.getElementById('theater-external-link').href = `https://www.youtube.com/watch?v=${chosenRecap.videoId}`;
+      document.getElementById('theater-fallback-overlay').classList.add('hidden');
+      renderTheaterRecapSwitcher(game, chosenRecap.videoId);
+
+      showTheaterDockAndScroll();
+      mountYouTubePlayer(chosenRecap.videoId, chosenRecap.sourceLabel || game.sourceLabel || 'NBA YouTube');
+    }
+
+    function setTheaterFacade(videoId, visible, labelText = '1080p speler laden...') {
+      const facade = document.getElementById('yt-thumbnail-facade');
+      const img = document.getElementById('yt-facade-img');
+      const label = document.getElementById('yt-facade-label');
+      if (!facade) return;
+      if (img && videoId) {
+        img.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+      }
+      if (label) label.textContent = labelText;
+      facade.classList.toggle('is-hidden', !visible);
+    }
+
+    function mountYouTubePlayer(videoId, sourcePrefix = '') {
       clearTimeout(theaterMuteCheckTimer);
+      setTheaterFacade(videoId, true, '1080p speler laden...');
+
       const mountParent = document.querySelector('.theater-video-wrap');
       const oldMount = document.getElementById('yt-player-mount');
       if (oldMount) oldMount.remove();
 
       const freshMount = document.createElement('div');
       freshMount.id = 'yt-player-mount';
-      mountParent.insertBefore(freshMount, document.getElementById('theater-fallback-overlay'));
+      mountParent.insertBefore(freshMount, document.getElementById('yt-thumbnail-facade'));
 
       if (ytPlayer && typeof ytPlayer.destroy === 'function') {
         try { ytPlayer.destroy(); } catch (_) {}
@@ -2985,6 +4419,7 @@
         iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&rel=0&vq=hd1080&enablejsapi=1`;
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
+        iframe.addEventListener('load', () => setTheaterFacade(videoId, false));
         freshMount.appendChild(iframe);
         isTheaterMuted = true;
         updateTheaterMuteButton();
@@ -3005,7 +4440,7 @@
         events: {
           onReady: (event) => {
             try {
-              event.target.setPlaybackQuality('hd1080');
+              applyPreferredVideoQuality(event.target, sourcePrefix);
               event.target.playVideo();
 
               theaterMuteCheckTimer = setTimeout(() => {
@@ -3017,15 +4452,35 @@
                   isTheaterMuted = true;
                   updateTheaterMuteButton();
                 }
-              }, 1100);
-            } catch (_) {}
+                setTheaterFacade(videoId, false);
+              }, 950);
+            } catch (_) {
+              setTheaterFacade(videoId, false);
+            }
           },
           onStateChange: (event) => {
+            if (event.data === 1 || event.data === 3) {
+              setTheaterFacade(videoId, false);
+              if (event.data === 1) {
+                applyPreferredVideoQuality(event.target, sourcePrefix);
+              }
+            }
             if (event.data === 0) {
               finishTheaterAndUnlock();
             }
           },
+          onPlaybackQualityChange: (event) => {
+            const q = event.data;
+            const badgeEl = document.getElementById('theater-source-badge');
+            if (!badgeEl) return;
+            if (q === 'hd1080') {
+              badgeEl.textContent = sourcePrefix ? `${sourcePrefix} · 1080p HD` : '1080p HD';
+            } else if (q === 'hd720') {
+              badgeEl.textContent = sourcePrefix ? `${sourcePrefix} · 720p HD` : '720p HD';
+            }
+          },
           onError: () => {
+            setTheaterFacade(videoId, false);
             document.getElementById('theater-fallback-overlay').classList.remove('hidden');
           }
         }
@@ -3049,9 +4504,20 @@
 
     function closeTheaterPlayer() {
       clearTimeout(theaterMuteCheckTimer);
-      const modal = document.getElementById('theater-modal');
-      modal.classList.add('hidden');
-      document.body.classList.remove('modal-open');
+      if (theaterDockObserver) {
+        theaterDockObserver.disconnect();
+        theaterDockObserver = null;
+      }
+
+      const dockSection = document.getElementById('theater-dock-section');
+      const shell = document.getElementById('theater-player-shell');
+      const slot = document.getElementById('theater-dock-slot');
+
+      syncFloatingPipState(false);
+      currentTheaterFullscreen = false;
+      if (shell) shell.classList.remove('is-tv-fullscreen', 'is-floating-pip');
+      if (slot) slot.style.minHeight = '';
+      if (dockSection) dockSection.classList.add('hidden');
 
       if (ytPlayer && typeof ytPlayer.destroy === 'function') {
         try {
@@ -3066,10 +4532,11 @@
 
       const prevGameId = currentTheaterGameId;
       currentTheaterGameId = null;
+      currentTheaterVideoId = null;
 
       if (prevGameId) {
         const triggerBtn = document.querySelector(`button[data-action="play-recap"][data-game-id="${prevGameId}"]`);
-        if (triggerBtn) triggerBtn.focus();
+        if (triggerBtn) triggerBtn.focus({ preventScroll: true });
       }
     }
 
@@ -3201,6 +4668,276 @@
       }
     }
 
+    /* === INLINE BOXSCORE-ACCORDION LOGICA (DEEL 2) === */
+    function toggleInlineBoxscore(gameId) {
+      const current = expandedBoxscoreMap[gameId];
+      if (current && current.open) {
+        expandedBoxscoreMap[gameId] = { ...current, open: false };
+        renderGames();
+        return;
+      }
+
+      expandedBoxscoreMap[gameId] = {
+        open: true,
+        teamSide: current?.teamSide || 'away',
+        loading: false,
+        error: null
+      };
+      renderGames();
+
+      const game = getGameById(gameId);
+      if (game && isGameScoreVisible(gameId) && game.espnEventId && game.statusState !== 'pre') {
+        fetchEspnBoxscoreIfNeeded(gameId);
+      }
+    }
+
+    function revealInlineBoxscore(gameId) {
+      if (!appState.revealedGameIds.includes(gameId)) {
+        appState.revealedGameIds.push(gameId);
+        saveState();
+      }
+      const prev = expandedBoxscoreMap[gameId] || { teamSide: 'away' };
+      expandedBoxscoreMap[gameId] = { ...prev, open: true };
+      renderGames();
+      renderWatchlist();
+
+      const game = getGameById(gameId);
+      if (game && game.espnEventId && game.statusState !== 'pre') {
+        fetchEspnBoxscoreIfNeeded(gameId);
+      }
+    }
+
+    function setInlineBoxscoreTeamSide(gameId, side) {
+      const prev = expandedBoxscoreMap[gameId] || { open: true, loading: false, error: null };
+      expandedBoxscoreMap[gameId] = { ...prev, open: true, teamSide: side };
+      renderGames();
+    }
+
+    function computeTeamGameLeaders(players, fallbackLeaders = []) {
+      const pickBest = (statKey, label) => {
+        if (players && players.length > 0) {
+          const sorted = [...players].sort((a, b) => (Number(b[statKey]) || 0) - (Number(a[statKey]) || 0));
+          const top = sorted[0];
+          if (top) {
+            return { label, name: top.shortName || top.name, value: top[statKey] ?? 0 };
+          }
+        }
+        const fb = fallbackLeaders.find(l => l.label === label);
+        if (fb) return { label, name: fb.shortName || fb.name, value: fb.value ?? fb.displayValue };
+        return null;
+      };
+
+      return [
+        pickBest('pts', 'PTS'),
+        pickBest('reb', 'REB'),
+        pickBest('ast', 'AST')
+      ].filter(Boolean);
+    }
+
+    function renderBoxscoreAccordion(game) {
+      const boxState = expandedBoxscoreMap[game.id];
+      if (!boxState || !boxState.open) return '';
+
+      const scoreVisible = isGameScoreVisible(game.id);
+
+      // 1. Spoiler-beveiliging: bij actieve spoiler-modus eerst inline bevestiging vragen
+      if (!scoreVisible) {
+        return `
+          <div class="mt-2 pt-4 border-t border-[var(--border-subtle)]">
+            <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 space-y-3">
+              <div class="flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5" aria-hidden="true">🙈</span>
+                <p class="text-xs sm:text-sm font-medium leading-relaxed" style="color: var(--text-primary);">
+                  Spoiler-modus staat aan — klik hier om de uitslag en boxscore van deze wedstrijd te tonen.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button"
+                        data-dpad="card"
+                        data-action="reveal-boxscore"
+                        data-game-id="${game.id}"
+                        class="btn-team-accent min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                  Toon Uitslag &amp; Boxscore
+                </button>
+                <button type="button"
+                        data-dpad="card"
+                        data-action="toggle-boxscore"
+                        data-game-id="${game.id}"
+                        class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
+                        style="color: var(--text-secondary);">
+                  Sluiten
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Wedstrijd nog niet begonnen
+      if (game.statusState === 'pre') {
+        return `
+          <div class="mt-2 pt-4 border-t border-[var(--border-subtle)]">
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Deze wedstrijd is nog niet begonnen (${game.status}). Zodra het duel start verschijnen hier de kwartscores, Game Leaders en spelersstatistieken.
+            </div>
+          </div>
+        `;
+      }
+
+      const activeSide = boxState.teamSide === 'home' ? 'home' : 'away';
+      const qData = game.boxscore?.quarters || { labels: ['Q1', 'Q2', 'Q3', 'Q4', 'T'], away: ['-', '-', '-', '-', game.away.score], home: ['-', '-', '-', '-', game.home.score] };
+      const awayLeaders = computeTeamGameLeaders(game.boxscore?.awayPlayers, game.scoreboardLeaders?.away);
+      const homeLeaders = computeTeamGameLeaders(game.boxscore?.homePlayers, game.scoreboardLeaders?.home);
+      const players = activeSide === 'away' ? (game.boxscore?.awayPlayers || []) : (game.boxscore?.homePlayers || []);
+
+      const leadersColHtml = (teamId, leaders) => `
+        <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--team-accent);">${teamId} Leaders</div>
+          ${leaders.length > 0
+            ? leaders.map(l => `
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="truncate" style="color: var(--text-primary);"><span class="font-mono text-[11px] mr-1" style="color: var(--text-muted);">${l.label}</span>${l.name}</span>
+                  <span class="font-mono font-bold shrink-0 tabular-nums" style="color: var(--text-primary);">${l.value}</span>
+                </div>
+              `).join('')
+            : `<p class="text-xs" style="color: var(--text-muted);">Nog geen leiders beschikbaar.</p>`
+          }
+        </div>
+      `;
+
+      return `
+        <div class="mt-2 pt-4 border-t border-[var(--border-subtle)] space-y-4">
+          <!-- A. Kwart-voor-kwart verloop -->
+          <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 overflow-x-auto">
+            <table class="w-full text-xs font-mono tabular-nums text-left">
+              <thead>
+                <tr class="border-b border-[var(--border-subtle)]" style="color: var(--text-muted);">
+                  <th class="py-1.5 pr-3 font-medium">Kwart</th>
+                  ${qData.labels.map((lbl, idx) =>
+                    `<th class="py-1.5 px-2 text-right font-semibold ${idx === qData.labels.length - 1 ? 'font-bold' : ''}" style="${idx === qData.labels.length - 1 ? 'color: var(--text-primary);' : ''}">${lbl}</th>`
+                  ).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[var(--border-subtle)]">
+                  <td class="py-1.5 pr-3 font-bold" style="color: var(--text-primary);">${game.away.id}</td>
+                  ${qData.away.map((val, idx) =>
+                    `<td class="py-1.5 px-2 text-right ${idx === qData.away.length - 1 ? 'font-bold' : ''}" style="color: ${idx === qData.away.length - 1 ? 'var(--text-primary)' : 'var(--text-secondary)'};">${val}</td>`
+                  ).join('')}
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-bold" style="color: var(--text-primary);">${game.home.id}</td>
+                  ${qData.home.map((val, idx) =>
+                    `<td class="py-1.5 px-2 text-right ${idx === qData.home.length - 1 ? 'font-bold' : ''}" style="color: ${idx === qData.home.length - 1 ? 'var(--text-primary)' : 'var(--text-secondary)'};">${val}</td>`
+                  ).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- B. Game Leaders (PTS / REB / AST per team) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${leadersColHtml(game.away.id, awayLeaders)}
+            ${leadersColHtml(game.home.id, homeLeaders)}
+          </div>
+
+          <!-- C. Team-tabs & Scrollbare Boxscore-tabel met sticky Speler-kolom -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2" role="tablist" aria-label="Kies team boxscore">
+                <button type="button"
+                        role="tab"
+                        data-dpad="card"
+                        data-action="boxscore-tab"
+                        data-game-id="${game.id}"
+                        data-team-side="away"
+                        aria-selected="${activeSide === 'away'}"
+                        class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors"
+                        style="${activeSide === 'away' ? 'background-color: var(--team-accent-soft); border-color: var(--team-accent); color: var(--team-accent);' : 'background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);'}">
+                  Uit · ${game.away.id}
+                </button>
+                <button type="button"
+                        role="tab"
+                        data-dpad="card"
+                        data-action="boxscore-tab"
+                        data-game-id="${game.id}"
+                        data-team-side="home"
+                        aria-selected="${activeSide === 'home'}"
+                        class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors"
+                        style="${activeSide === 'home' ? 'background-color: var(--team-accent-soft); border-color: var(--team-accent); color: var(--team-accent);' : 'background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);'}">
+                  Thuis · ${game.home.id}
+                </button>
+              </div>
+              <button type="button"
+                      data-dpad="card"
+                      data-action="toggle-boxscore"
+                      data-game-id="${game.id}"
+                      class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
+                      style="color: var(--text-muted);">
+                Inklappen ▲
+              </button>
+            </div>
+
+            ${boxState.loading ? `
+              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-xs text-center" style="color: var(--text-secondary);">
+                Live spelersstatistieken laden...
+              </div>
+            ` : boxState.error ? `
+              <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+                ${boxState.error}
+              </div>
+            ` : players.length === 0 ? `
+              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-xs text-center" style="color: var(--text-muted);">
+                Geen individuele spelersstatistieken beschikbaar voor dit duel.
+              </div>
+            ` : `
+              <div class="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+                <table class="w-full min-w-[540px] text-xs tabular-nums text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border-subtle)]" style="color: var(--text-muted);">
+                      <th class="boxscore-sticky-col py-2.5 px-3 font-semibold text-left">Speler</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right">MIN</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right" style="color: var(--text-primary);">PTS</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right">REB</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right">AST</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right">STL</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right">BLK</th>
+                      <th class="py-2.5 px-2.5 font-semibold text-right">FG</th>
+                      <th class="py-2.5 px-3 font-semibold text-right">3PT</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border-subtle)]">
+                    ${players.map(p => {
+                      const favMatch = isPlayerFollowed(p.name);
+                      return `
+                        <tr class="${favMatch ? 'is-fav-player' : 'hover:bg-black/5 dark:hover:bg-white/[0.03]'} transition-colors">
+                          <td class="boxscore-sticky-col py-2 px-3 whitespace-nowrap">
+                            <div class="flex items-center gap-1.5 font-semibold" style="color: ${favMatch ? '#FBBF24' : 'var(--text-primary)'};">
+                              ${favMatch ? '<span title="Favoriete speler" aria-label="Favoriete speler">★</span>' : ''}
+                              <span>${p.shortName || p.name}</span>
+                            </div>
+                            <div class="text-[10px]" style="color: var(--text-muted);">${p.pos || '-'}${p.starter ? ' · Starter' : ''}</div>
+                          </td>
+                          <td class="py-2 px-2.5 text-right font-mono" style="color: var(--text-muted);">${p.min ?? '-'}</td>
+                          <td class="py-2 px-2.5 text-right font-mono font-bold" style="color: var(--text-primary);">${p.pts ?? 0}</td>
+                          <td class="py-2 px-2.5 text-right font-mono" style="color: var(--text-secondary);">${p.reb ?? 0}</td>
+                          <td class="py-2 px-2.5 text-right font-mono" style="color: var(--text-secondary);">${p.ast ?? 0}</td>
+                          <td class="py-2 px-2.5 text-right font-mono" style="color: var(--text-secondary);">${p.stl ?? 0}</td>
+                          <td class="py-2 px-2.5 text-right font-mono" style="color: var(--text-secondary);">${p.blk ?? 0}</td>
+                          <td class="py-2 px-2.5 text-right font-mono" style="color: var(--text-muted);">${p.fg ?? '-'}</td>
+                          <td class="py-2 px-3 text-right font-mono" style="color: var(--text-muted);">${p.threePt ?? '-'}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
     /* === WEDSTRIJDEN RENDERING === */
     function renderTeamCrest(teamId) {
       const team = getTeamById(teamId);
@@ -3239,20 +4976,23 @@
       let list = [...activeGames];
 
       if (appState.activeFilter === 'classics') {
-        list = list.filter(g => g.instantClassics && g.instantClassics.length > 0);
+        list = list.filter(g => (g.mustWatchBadges && g.mustWatchBadges.length > 0) || (g.instantClassics && g.instantClassics.length > 0));
       } else if (appState.activeFilter === 'unwatched') {
         list = list.filter(g => !appState.watchedGameIds.includes(g.id));
       }
 
-      if (appState.favoriteTeam) {
-        list.sort((a, b) => {
-          const aFav = a.away.id === appState.favoriteTeam || a.home.id === appState.favoriteTeam ? 1 : 0;
-          const bFav = b.away.id === appState.favoriteTeam || b.home.id === appState.favoriteTeam ? 1 : 0;
-          return bFav - aFav;
-        });
-      }
+      // Deterministische sortering: eerst favoriete teams, daarna gevolgde spelers, verder originele volgorde
+      const indexed = list.map((game, idx) => {
+        const teamScore =
+          (isTeamFollowed(game.away.id) ? 4 : 0) +
+          (isTeamFollowed(game.home.id) ? 4 : 0) +
+          (appState.favoriteTeam && (game.away.id === appState.favoriteTeam || game.home.id === appState.favoriteTeam) ? 2 : 0);
+        const playerBoost = getMatchedFavoritePlayers(game).length > 0 ? 1 : 0;
+        return { game, idx, priority: teamScore + playerBoost };
+      });
 
-      return list;
+      indexed.sort((a, b) => (b.priority - a.priority) || (a.idx - b.idx));
+      return indexed.map(item => item.game);
     }
 
     function renderGames() {
@@ -3273,31 +5013,52 @@
         const scoreVisible = isGameScoreVisible(game.id);
         const isWatched = appState.watchedGameIds.includes(game.id);
         const inWatchlist = appState.watchLaterIds.includes(game.id);
-        const isFavGame = appState.favoriteTeam &&
+        const isExpanded = Boolean(expandedBoxscoreMap[game.id]?.open);
+        const awayFollowed = isTeamFollowed(game.away.id);
+        const homeFollowed = isTeamFollowed(game.home.id);
+        const isFavBranding = appState.favoriteTeam &&
           (game.away.id === appState.favoriteTeam || game.home.id === appState.favoriteTeam);
+        const isFavGame = awayFollowed || homeFollowed || isFavBranding;
+        const matchedPlayers = getMatchedFavoritePlayers(game);
 
-        const awayWon = game.away.score > game.home.score;
-        const homeWon = game.home.score > game.away.score;
+        const awayNum = Number(game.away.score);
+        const homeNum = Number(game.home.score);
+        const hasNumericScores = Number.isFinite(awayNum) && Number.isFinite(homeNum);
+        const awayWon = hasNumericScores && awayNum > homeNum;
+        const homeWon = hasNumericScores && homeNum > awayNum;
 
-        const classicBadgesHtml = (game.instantClassics || []).map(badge => {
-          const variantClass = badge.variant === 'buzzer'
-            ? 'classic-badge--buzzer'
-            : badge.variant === 'fifty'
-              ? 'classic-badge--fifty'
-              : badge.variant === 'comeback'
-                ? 'classic-badge--comeback'
-                : '';
+        const badgesList = game.mustWatchBadges || game.instantClassics || [];
+        const classicBadgesHtml = badgesList.map(badge => {
+          const variantClass = badge.variant === 'thriller'
+            ? 'classic-badge--thriller'
+            : badge.variant === 'overtime' || badge.variant === 'buzzer'
+              ? 'classic-badge--overtime'
+              : badge.variant === 'performance' || badge.variant === 'fifty'
+                ? 'classic-badge--performance'
+                : badge.variant === 'comeback'
+                  ? 'classic-badge--comeback'
+                  : badge.variant === 'upset'
+                    ? 'classic-badge--upset'
+                    : '';
           return `<span class="classic-badge ${variantClass}">${badge.label}</span>`;
         }).join('');
 
-        const statusText = scoreVisible ? game.status : 'Recap beschikbaar';
+        const statusText = scoreVisible ? game.status : (isGameFinished(game) ? 'Recap beschikbaar' : game.status);
 
         const eyeIconHtml = scoreVisible
           ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>`
           : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>`;
 
+        const starSvg = (filled) => `
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        `;
+
+        const hasRecapVideo = Boolean(game.youtubeVideoId);
+
         return `
-          <article class="hub-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 ${isFavGame ? 'is-favorite-matchup' : ''}"
+          <article class="hub-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 ${isFavGame ? 'is-favorite-matchup' : ''}"
                    data-game-id="${game.id}">
 
             <div>
@@ -3307,9 +5068,10 @@
                     <span class="font-medium" style="color: var(--text-secondary);">${statusText}</span>
                     <span aria-hidden="true">·</span>
                     <span>${game.tipoff}</span>
-                    ${isFavGame ? `<span aria-hidden="true">·</span><span class="font-bold" style="color: var(--team-accent);">Jouw Team</span>` : ''}
+                    ${isFavGame ? `<span aria-hidden="true">·</span><span class="font-bold" style="color: var(--team-accent);">★ Favoriet</span>` : ''}
                   </div>
                   ${classicBadgesHtml ? `<div class="flex flex-wrap items-center gap-2 mt-0.5">${classicBadgesHtml}</div>` : ''}
+                  ${matchedPlayers.length > 0 ? `<div class="text-xs font-medium mt-0.5" style="color: var(--team-accent);">★ Gevolgd: ${matchedPlayers.join(', ')}</div>` : ''}
                 </div>
 
                 <button type="button"
@@ -3328,12 +5090,24 @@
 
               <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between gap-3 py-1">
-                  <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="flex items-center gap-3 min-w-0">
                     ${renderTeamCrest(game.away.id)}
                     <div class="min-w-0">
-                      <p class="text-base sm:text-lg font-bold truncate ${scoreVisible && awayWon ? '' : 'opacity-90'}">
-                        ${game.away.name}
-                      </p>
+                      <div class="flex items-center gap-2">
+                        <p class="text-base sm:text-lg font-bold truncate ${scoreVisible && awayWon ? '' : 'opacity-90'}">
+                          ${game.away.name}
+                        </p>
+                        <button type="button"
+                                data-dpad="card"
+                                data-action="toggle-follow-team"
+                                data-team-id="${game.away.id}"
+                                aria-pressed="${awayFollowed}"
+                                aria-label="${awayFollowed ? 'Ontvolg ' + game.away.name : 'Volg ' + game.away.name}"
+                                title="${awayFollowed ? 'Favoriet team (klik om los te maken)' : 'Pin team als favoriet'}"
+                                class="fav-star-btn rounded-lg cursor-pointer shrink-0 ${awayFollowed ? 'is-followed' : ''}">
+                          ${starSvg(awayFollowed)}
+                        </button>
+                      </div>
                       <p class="text-xs tabular-nums" style="color: var(--text-muted);">
                         Uit · ${game.away.record}
                       </p>
@@ -3350,12 +5124,24 @@
                 <div class="h-px w-full bg-[var(--border-subtle)]" aria-hidden="true"></div>
 
                 <div class="flex items-center justify-between gap-3 py-1">
-                  <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="flex items-center gap-3 min-w-0">
                     ${renderTeamCrest(game.home.id)}
                     <div class="min-w-0">
-                      <p class="text-base sm:text-lg font-bold truncate ${scoreVisible && homeWon ? '' : 'opacity-90'}">
-                        ${game.home.name}
-                      </p>
+                      <div class="flex items-center gap-2">
+                        <p class="text-base sm:text-lg font-bold truncate ${scoreVisible && homeWon ? '' : 'opacity-90'}">
+                          ${game.home.name}
+                        </p>
+                        <button type="button"
+                                data-dpad="card"
+                                data-action="toggle-follow-team"
+                                data-team-id="${game.home.id}"
+                                aria-pressed="${homeFollowed}"
+                                aria-label="${homeFollowed ? 'Ontvolg ' + game.home.name : 'Volg ' + game.home.name}"
+                                title="${homeFollowed ? 'Favoriet team (klik om los te maken)' : 'Pin team als favoriet'}"
+                                class="fav-star-btn rounded-lg cursor-pointer shrink-0 ${homeFollowed ? 'is-followed' : ''}">
+                          ${starSvg(homeFollowed)}
+                        </button>
+                      </div>
                       <p class="text-xs tabular-nums" style="color: var(--text-muted);">
                         Thuis · ${game.home.record}
                       </p>
@@ -3372,7 +5158,7 @@
 
               <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] text-xs sm:text-sm" style="color: var(--text-secondary);">
                 <p class="leading-relaxed">
-                  ${scoreVisible ? game.topPerformersSpoiler : game.teaser}
+                  ${scoreVisible ? game.topPerformersSpoiler : (game.spoilerSafeTeaser || game.teaser)}
                 </p>
                 <p class="text-xs mt-1.5" style="color: var(--text-muted);">
                   ${game.arena} · ${game.durationRecap}
@@ -3381,30 +5167,55 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button type="button"
-                      data-dpad="card"
-                      data-action="play-recap"
-                      data-game-id="${game.id}"
-                      class="btn-team-accent flex-1 min-w-[135px] min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                </svg>
-                <span>Bekijk Recap</span>
-              </button>
+              ${(() => {
+                const recaps = getGameRecaps(game);
+                if (recaps.length === 0) {
+                  return `
+                    <a href="${game.youtubeSearchUrl || '#'}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-dpad="card"
+                       class="flex-1 min-w-[135px] min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                       style="color: var(--text-secondary);">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <span>${game.statusState === 'pre' ? 'Gepland Duel' : 'Zoek Recap'}</span>
+                    </a>
+                  `;
+                }
+                return recaps.slice(0, 3).map((recap, rIdx) => `
+                  <button type="button"
+                          data-dpad="card"
+                          data-action="play-recap"
+                          data-game-id="${game.id}"
+                          data-video-id="${recap.videoId}"
+                          title="${(recap.title || recap.label).replace(/"/g, '&quot;')}"
+                          class="${rIdx === 0 ? 'btn-team-accent flex-1 min-w-[135px]' : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5'} min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                          style="${rIdx === 0 ? '' : 'color: var(--text-primary);'}">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                    </svg>
+                    <span>${recap.label}</span>
+                  </button>
+                `).join('');
+              })()}
 
               <button type="button"
                       data-dpad="card"
-                      data-action="open-boxscore"
+                      data-action="toggle-boxscore"
                       data-game-id="${game.id}"
+                      aria-expanded="${isExpanded}"
                       class="min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
-                      style="color: var(--text-primary);">
+                      style="${isExpanded ? 'border-color: var(--team-accent); color: var(--team-accent); background-color: var(--team-accent-soft);' : 'color: var(--text-primary);'}">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 3v18h18"></path>
                   <path d="M18 17V9"></path>
                   <path d="M13 17V5"></path>
                   <path d="M8 17v-3"></path>
                 </svg>
-                <span>Boxscore</span>
+                <span>Boxscore ${isExpanded ? '▲' : '▼'}</span>
               </button>
 
               <button type="button"
@@ -3436,6 +5247,8 @@
                 </svg>
               </button>
             </div>
+
+            ${renderBoxscoreAccordion(game)}
           </article>
         `;
       }).join('');
@@ -3443,13 +5256,13 @@
 
     /* === TV D-PAD / TOETSENBORD SPATIAL NAVIGATIE === */
     function getFocusableDpadElements() {
-      const theaterOpen = !document.getElementById('theater-modal').classList.contains('hidden');
+      const theaterFullscreenOpen = currentTheaterFullscreen && !document.getElementById('theater-dock-section').classList.contains('hidden');
       const boxscoreOpen = !document.getElementById('boxscore-modal').classList.contains('hidden');
       const settingsOpen = !document.getElementById('settings-modal').classList.contains('hidden');
       const debugOpen = !document.getElementById('debug-modal').classList.contains('hidden');
 
       let scope = document;
-      if (theaterOpen) scope = document.getElementById('theater-modal');
+      if (theaterFullscreenOpen) scope = document.getElementById('theater-player-shell');
       else if (boxscoreOpen) scope = document.getElementById('boxscore-modal');
       else if (settingsOpen) scope = document.getElementById('settings-modal');
       else if (debugOpen) scope = document.getElementById('debug-modal');
@@ -3538,9 +5351,15 @@
         const activeTag = active ? active.tagName : '';
 
         if (e.key === 'Escape') {
-          if (!document.getElementById('theater-modal').classList.contains('hidden')) {
+          if (!document.getElementById('theater-dock-section').classList.contains('hidden')) {
             e.preventDefault();
-            closeTheaterPlayer();
+            if (currentTheaterFullscreen) {
+              currentTheaterFullscreen = false;
+              document.getElementById('theater-player-shell').classList.remove('is-tv-fullscreen');
+              document.getElementById('theater-fs-label').textContent = 'TV Fullscreen';
+            } else {
+              closeTheaterPlayer();
+            }
             return;
           }
           if (!document.getElementById('boxscore-modal').classList.contains('hidden')) {
@@ -3696,6 +5515,42 @@
         renderGames();
       });
 
+      // Horizontale Dagstrip & Datum navigatie (Belgische tijd)
+      document.getElementById('date-strip-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-strip-date]');
+        if (!btn) return;
+        const chosen = btn.dataset.stripDate;
+        if (!chosen || chosen === selectedDateStr) return;
+        selectedDateStr = chosen;
+        expandedBoxscoreMap = {};
+        loadGamesFeed(true);
+      });
+
+      document.getElementById('date-prev-btn').addEventListener('click', () => {
+        selectedDateStr = shiftIsoDate(selectedDateStr, -1);
+        expandedBoxscoreMap = {};
+        loadGamesFeed(true);
+      });
+
+      document.getElementById('date-next-btn').addEventListener('click', () => {
+        selectedDateStr = shiftIsoDate(selectedDateStr, 1);
+        expandedBoxscoreMap = {};
+        loadGamesFeed(true);
+      });
+
+      document.getElementById('date-today-btn').addEventListener('click', () => {
+        selectedDateStr = getDefaultBrusselsDateStr();
+        expandedBoxscoreMap = {};
+        loadGamesFeed(true);
+      });
+
+      document.getElementById('date-picker-input').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        selectedDateStr = e.target.value;
+        expandedBoxscoreMap = {};
+        loadGamesFeed(true);
+      });
+
       // TV Focus testknop
       document.getElementById('tv-mode-btn').addEventListener('click', () => {
         appState.tvMode = !appState.tvMode;
@@ -3704,22 +5559,44 @@
         showToast(appState.tvMode ? 'TV Focus & Fullscreen Theater actief.' : 'TV Focus uitgeschakeld.');
       });
 
-      // Kaart-acties
+      // Kaart-acties (inclusief multi-recap kiezer & inline Boxscore-Accordion)
       document.getElementById('games-grid').addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
-        const { action, gameId } = btn.dataset;
+        const { action, gameId, teamId, teamSide, videoId } = btn.dataset;
         if (action === 'toggle-spoiler') toggleSingleGameSpoiler(gameId);
         if (action === 'toggle-watched') markGameAsWatched(gameId, false);
         if (action === 'toggle-watchlist') toggleWatchLater(gameId);
-        if (action === 'play-recap') openTheaterPlayer(gameId);
-        if (action === 'open-boxscore') openBoxscoreModal(gameId);
+        if (action === 'toggle-follow-team') toggleFollowTeam(teamId);
+        if (action === 'play-recap') openTheaterPlayer(gameId, videoId || null);
+        if (action === 'open-boxscore' || action === 'toggle-boxscore') toggleInlineBoxscore(gameId);
+        if (action === 'reveal-boxscore') revealInlineBoxscore(gameId);
+        if (action === 'boxscore-tab') setInlineBoxscoreTeamSide(gameId, teamSide);
       });
 
-      // Theater Controls
+      // Docked Theater & Floating PiP Controls
       document.getElementById('theater-close-btn').addEventListener('click', closeTheaterPlayer);
+      document.getElementById('theater-pip-close-btn').addEventListener('click', closeTheaterPlayer);
+      document.getElementById('theater-pip-top-btn').addEventListener('click', () => {
+        const dockSection = document.getElementById('theater-dock-section');
+        if (dockSection) dockSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
       document.getElementById('theater-sim-end-btn').addEventListener('click', finishTheaterAndUnlock);
       document.getElementById('theater-fallback-finish-btn').addEventListener('click', finishTheaterAndUnlock);
+
+      document.getElementById('yt-thumbnail-facade').addEventListener('click', () => {
+        setTheaterFacade(currentTheaterVideoId, false);
+        if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          try { ytPlayer.playVideo(); } catch (_) {}
+        }
+      });
+
+      document.getElementById('theater-recap-switcher').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-switch-video-id]');
+        if (!btn || !currentTheaterGameId) return;
+        openTheaterPlayer(currentTheaterGameId, btn.dataset.switchVideoId);
+      });
 
       document.getElementById('theater-mute-btn').addEventListener('click', () => {
         if (!ytPlayer || typeof ytPlayer.isMuted !== 'function') return;
@@ -3735,12 +5612,10 @@
 
       document.getElementById('theater-fullscreen-btn').addEventListener('click', () => {
         currentTheaterFullscreen = !currentTheaterFullscreen;
-        document.getElementById('theater-modal').classList.toggle('is-tv-fullscreen', currentTheaterFullscreen);
+        const shell = document.getElementById('theater-player-shell');
+        if (currentTheaterFullscreen) syncFloatingPipState(false);
+        shell.classList.toggle('is-tv-fullscreen', currentTheaterFullscreen);
         document.getElementById('theater-fs-label').textContent = currentTheaterFullscreen ? 'Standaard Formaat' : 'TV Fullscreen';
-      });
-
-      document.getElementById('theater-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'theater-modal') closeTheaterPlayer();
       });
 
       // Boxscore Controls
@@ -3900,6 +5775,38 @@
       document.getElementById('settings-close-btn').addEventListener('click', closeSettingsModal);
       document.getElementById('settings-modal').addEventListener('click', (e) => {
         if (e.target.id === 'settings-modal') closeSettingsModal();
+      });
+
+      // Favoriete Teams & Spelers beheren
+      document.getElementById('fav-team-add-btn').addEventListener('click', () => {
+        const select = document.getElementById('fav-team-add-select');
+        const teamId = select ? select.value : '';
+        if (!teamId) return;
+        if ((appState.favoriteTeams || []).includes(teamId)) {
+          const team = getTeamById(teamId);
+          showToast(`${team ? team.name : teamId} staat al bij je favoriete teams.`);
+          return;
+        }
+        toggleFollowTeam(teamId);
+      });
+
+      document.getElementById('favorite-teams-chips').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-remove-fav-team]');
+        if (!btn) return;
+        toggleFollowTeam(btn.dataset.removeFavTeam);
+      });
+
+      document.getElementById('add-favorite-player-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('fav-player-input');
+        addFavoritePlayer(input.value);
+        input.value = '';
+      });
+
+      document.getElementById('favorite-players-chips').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-remove-fav-player]');
+        if (!btn) return;
+        removeFavoritePlayer(btn.dataset.removeFavPlayer);
       });
 
       document.getElementById('setting-default-view').addEventListener('change', (e) => {
@@ -4063,15 +5970,21 @@
     }
 
     function initApp() {
-      addDebugLog('Init', 'CourtSide Hub gestart (v1.3.0-fase4).', true);
+      addDebugLog('Init', 'CourtSide Hub gestart (v1.7.0-deel1).', true);
+      selectedDateStr = getDefaultBrusselsDateStr();
+      updateDatePickerUi();
       populateTeamDropdown();
+      populateFavoriteTeamSelect();
       populateFeedSourceSelector();
       applyTheme(appState.theme);
       applyTeamBranding(appState.favoriteTeam);
       updateGlobalSpoilerButton();
       applyTvMode(appState.tvMode);
 
-      activeGames = FALLBACK_NBA_GAMES.map(enrichGameWithBadges);
+      activeGames = FALLBACK_NBA_GAMES.map(g => enrichGameWithBadges({
+        ...g,
+        recaps: getGameRecaps(g)
+      }));
       renderGames();
       renderWatchlist();
       renderPodcasts();
