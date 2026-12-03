@@ -11,7 +11,7 @@
 
   <!-- PWA Manifest & Mobiele / Smart TV Integratie -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#121212" />
+  <meta name="theme-color" content="#0B0E14" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -24,10 +24,10 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_WEB_ANALYTICS_TOKEN"}'></script>
   <!-- Einde Cloudflare Web Analytics -->
 
-  <!-- Google Fonts: Roboto & Roboto Mono voor strakke leesbaarheid en tabular numerals -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono voor strakke broadcast-leesbaarheid en tabular numerals -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN (100% statisch te hosten op GitHub Pages) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -37,15 +37,15 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Roboto', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['Roboto Mono', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
             surface: {
-              darkBg: '#121212',
-              darkCard: '#1E1E1E',
-              darkElevated: '#262626',
-              lightBg: '#F3F4F6',
+              darkBg: '#0B0E14',
+              darkCard: '#131822',
+              darkElevated: '#1A2130',
+              lightBg: '#F1F4F8',
               lightCard: '#FFFFFF',
             }
           }
@@ -65,26 +65,30 @@
       --team-accent-soft: rgba(59, 130, 246, 0.14);
       --team-accent-contrast: #FFFFFF;
 
-      --bg-canvas: #F3F4F6;
+      --bg-canvas: #F1F4F8;
       --bg-card: #FFFFFF;
-      --bg-elevated: #F9FAFB;
-      --bg-header: rgba(255, 255, 255, 0.92);
-      --border-subtle: rgba(15, 23, 42, 0.10);
-      --text-primary: #111827;
-      --text-secondary: #4B5563;
-      --text-muted: #6B7280;
+      --bg-elevated: #F8FAFC;
+      --bg-header: rgba(248, 250, 252, 0.90);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --card-highlight: rgba(255, 255, 255, 0.92);
+      --card-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
       --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     html.dark {
-      --bg-canvas: #121212;
-      --bg-card: #1E1E1E;
-      --bg-elevated: #27272A;
-      --bg-header: rgba(18, 18, 18, 0.92);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-primary: #F4F4F5;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
+      --bg-canvas: #0B0E14;
+      --bg-card: #131822;
+      --bg-elevated: #1A2130;
+      --bg-header: rgba(11, 14, 20, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --card-highlight: rgba(255, 255, 255, 0.055);
+      --card-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.35);
+      --text-primary: #F4F6FA;
+      --text-secondary: #A4AEC0;
+      --text-muted: #768297;
     }
 
     /* ==========================================================================
@@ -95,7 +99,7 @@
     }
 
     html {
-      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
@@ -127,7 +131,14 @@
       padding-bottom: 6.75rem;
     }
 
-    .tabular-nums {
+    .tabular-nums,
+    time,
+    table,
+    .score-box,
+    .date-strip-btn,
+    .filter-tab span,
+    .view-tab span,
+    .mobile-view-tab span {
       font-variant-numeric: tabular-nums;
     }
 
@@ -150,11 +161,12 @@
     .btn-team-accent {
       background-color: var(--team-accent);
       color: var(--team-accent-contrast);
-      transition: transform var(--transition-fast), filter var(--transition-fast), background-color 220ms ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 10px -3px var(--team-accent-glow);
+      transition: transform var(--transition-fast), filter var(--transition-fast), background-color 220ms ease, box-shadow var(--transition-fast);
     }
 
     .btn-team-accent:hover {
-      filter: brightness(1.1);
+      filter: brightness(1.08);
     }
 
     .btn-team-accent:active {
@@ -173,6 +185,7 @@
     .hub-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--card-highlight), var(--card-shadow);
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
@@ -181,12 +194,39 @@
     }
 
     html:not(.dark) .hub-card:hover {
-      border-color: rgba(15, 23, 42, 0.22);
+      border-color: rgba(15, 23, 42, 0.20);
     }
 
-    .hub-card.is-favorite-matchup {
+    .hub-card.is-favorite-matchup,
+    .hub-card.is-active-playing {
       border-color: var(--team-accent);
-      box-shadow: inset 0 0 0 1px var(--team-accent-soft);
+      box-shadow: inset 0 2px 0 0 var(--team-accent), var(--card-shadow), 0 0 0 1px var(--team-accent-soft);
+    }
+
+    /* TV-Scoreboard Team Crest Badge */
+    .tv-team-crest {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      user-select: none;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .tv-team-crest-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tv-team-crest--xs .tv-team-crest-bar {
+      height: 2px;
     }
 
     .score-box {
@@ -726,11 +766,11 @@
           </button>
           <button type="button" data-view="podcasts" data-dpad="nav"
                   class="view-tab min-h-[44px] w-full min-w-0 px-3 py-2 rounded-lg text-sm font-medium border border-[var(--border-subtle)] flex items-center justify-center whitespace-nowrap cursor-pointer transition-colors">
-            Podcasts (<span id="nav-podcast-count">0</span>)
+            Podcasts (<span id="nav-podcast-count" class="tabular-nums">0</span>)
           </button>
           <button type="button" data-view="watchlist" data-dpad="nav"
                   class="view-tab min-h-[44px] w-full min-w-0 px-3 py-2 rounded-lg text-sm font-medium border border-[var(--border-subtle)] flex items-center justify-center whitespace-nowrap cursor-pointer transition-colors">
-            Watch Later (<span id="nav-watchlist-count">0</span>)
+            Watch Later (<span id="nav-watchlist-count" class="tabular-nums">0</span>)
           </button>
         </nav>
 
@@ -852,13 +892,18 @@
   <main class="tv-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- Subtiele Actieve Team Indicator -->
-    <div id="selected-team-bar" class="hidden mb-5 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <span id="selected-team-swatch" class="w-2.5 h-2.5 rounded-sm shrink-0"></span>
-        <p class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
-          Team-accent: <strong id="selected-team-name" class="font-semibold" style="color: var(--text-primary);"></strong>
-          <span class="text-xs ml-1.5" style="color: var(--text-muted);" id="selected-team-conference"></span>
-        </p>
+    <div id="selected-team-bar" class="hidden mb-5 px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="selected-team-crest" class="shrink-0"></div>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-medium truncate" style="color: var(--text-secondary);">
+            Team-branding: <strong id="selected-team-name" class="font-semibold" style="color: var(--text-primary);"></strong>
+          </p>
+          <p class="text-[11px] flex items-center gap-1.5" style="color: var(--text-muted);">
+            <span id="selected-team-swatches" class="inline-flex items-center gap-1 shrink-0" aria-hidden="true"></span>
+            <span id="selected-team-conference"></span>
+          </p>
+        </div>
       </div>
       <button id="reset-team-btn"
               type="button"
@@ -902,15 +947,18 @@
 
           <!-- Volledige Theater Header (verborgen tijdens floating PiP) -->
           <div class="theater-dock-header flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/10 shrink-0">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                <span id="theater-source-badge">1080p voorkeur</span>
-                <span aria-hidden="true">·</span>
-                <span id="theater-mode-subtitle">Spoiler-vrije modus actief</span>
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div id="theater-matchup-crests" class="hidden items-center gap-1.5 shrink-0" aria-hidden="true"></div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                  <span id="theater-source-badge">1080p voorkeur</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="theater-mode-subtitle">Spoiler-vrije modus actief</span>
+                </div>
+                <h2 id="theater-title" class="text-base sm:text-lg font-bold text-white truncate">
+                  Video Afspelen
+                </h2>
               </div>
-              <h2 id="theater-title" class="text-base sm:text-lg font-bold text-white truncate">
-                Video Afspelen
-              </h2>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -982,7 +1030,8 @@
 
             <div id="theater-fallback-overlay" class="hidden absolute inset-0 z-10 bg-[#121212] flex flex-col items-center justify-start p-4 sm:p-6 text-left overflow-y-auto">
               <div class="w-full max-w-2xl mx-auto space-y-4">
-                <div class="text-center space-y-1">
+                <div class="text-center space-y-2">
+                  <div id="theater-dossier-matchup" class="hidden items-center justify-center gap-2.5"></div>
                   <p id="theater-fallback-heading" class="text-sm sm:text-lg font-bold text-white">
                     In-app zoek-dossier
                   </p>
@@ -1248,15 +1297,15 @@
                aria-label="Filter wedstrijden">
         <button type="button" data-filter="all" data-dpad="filter"
                 class="filter-tab min-h-[44px] w-full lg:w-auto px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] flex items-center justify-center text-center whitespace-nowrap cursor-pointer transition-colors">
-          Alle (<span id="count-all">0</span>)
+          Alle (<span id="count-all" class="tabular-nums">0</span>)
         </button>
         <button type="button" data-filter="classics" data-dpad="filter"
                 class="filter-tab min-h-[44px] w-full lg:w-auto px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] flex items-center justify-center text-center whitespace-nowrap cursor-pointer transition-colors">
-          Spannende Duels (<span id="count-classics">0</span>)
+          Spannende Duels (<span id="count-classics" class="tabular-nums">0</span>)
         </button>
         <button type="button" data-filter="unwatched" data-dpad="filter"
                 class="filter-tab min-h-[44px] w-full lg:w-auto px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] flex items-center justify-center text-center whitespace-nowrap cursor-pointer transition-colors">
-          Onbekeken (<span id="count-unwatched">0</span>)
+          Onbekeken (<span id="count-unwatched" class="tabular-nums">0</span>)
         </button>
 
         <button id="tv-mode-btn"
@@ -1718,6 +1767,21 @@
               </select>
             </div>
           </div>
+
+          <label for="setting-show-team-logos"
+                 class="flex items-center justify-between gap-4 pt-3 border-t border-white/10 cursor-pointer select-none min-h-[44px]">
+            <div class="min-w-0">
+              <span class="block text-sm font-medium text-white">Toon officiële NBA-teamlogo's</span>
+              <span class="block text-xs text-zinc-400 mt-0.5">
+                Schakel tussen officiële teamlogo's in tv-scoreboardstijl of compacte 3-letterbadges in teamkleur.
+              </span>
+            </div>
+            <input id="setting-show-team-logos"
+                   type="checkbox"
+                   checked
+                   data-dpad="settings"
+                   class="w-5 h-5 rounded accent-blue-500 shrink-0 cursor-pointer" />
+          </label>
         </section>
 
         <!-- Favoriete Teams & Spelers ("Follow") -->
@@ -2038,7 +2102,7 @@
                 data-dpad="footer"
                 class="font-mono py-1 cursor-pointer select-none"
                 title="Klik 5x snel voor Debug Console">
-          v1.14.0-mobile-drawer
+          v1.16.0-broadcast-polish
         </button>
       </div>
     </div>
@@ -2051,39 +2115,44 @@
   <script>
     'use strict';
 
-    /* === NBA TEAMS & BRANDING DATABASE === */
-    const NBA_TEAMS = [
-      { id: 'ATL', name: 'Atlanta Hawks', aliases: ['hawks', 'atlanta'], conf: 'Eastern Conference', accent: '#E03A3E', secondary: '#C1D32F' },
-      { id: 'BOS', name: 'Boston Celtics', aliases: ['celtics', 'boston'], conf: 'Eastern Conference', accent: '#008348', secondary: '#BB9753' },
-      { id: 'BKN', name: 'Brooklyn Nets', aliases: ['nets', 'brooklyn'], conf: 'Eastern Conference', accent: '#9CA3AF', secondary: '#FFFFFF' },
-      { id: 'CHA', name: 'Charlotte Hornets', aliases: ['hornets', 'charlotte'], conf: 'Eastern Conference', accent: '#00788C', secondary: '#1D1160' },
-      { id: 'CHI', name: 'Chicago Bulls', aliases: ['bulls', 'chicago'], conf: 'Eastern Conference', accent: '#CE1141', secondary: '#FFFFFF' },
-      { id: 'CLE', name: 'Cleveland Cavaliers', aliases: ['cavaliers', 'cavs', 'cleveland'], conf: 'Eastern Conference', accent: '#860038', secondary: '#FDBB30' },
-      { id: 'DET', name: 'Detroit Pistons', aliases: ['pistons', 'detroit'], conf: 'Eastern Conference', accent: '#C8102E', secondary: '#1D42BA' },
-      { id: 'IND', name: 'Indiana Pacers', aliases: ['pacers', 'indiana'], conf: 'Eastern Conference', accent: '#FDBB30', secondary: '#002D62' },
-      { id: 'MIA', name: 'Miami Heat', aliases: ['heat', 'miami'], conf: 'Eastern Conference', accent: '#98002E', secondary: '#F9A01B' },
-      { id: 'MIL', name: 'Milwaukee Bucks', aliases: ['bucks', 'milwaukee'], conf: 'Eastern Conference', accent: '#00471B', secondary: '#EEE1C6' },
-      { id: 'NYK', name: 'New York Knicks', aliases: ['knicks', 'new york'], conf: 'Eastern Conference', accent: '#F58426', secondary: '#006BB6' },
-      { id: 'ORL', name: 'Orlando Magic', aliases: ['magic', 'orlando'], conf: 'Eastern Conference', accent: '#0077C0', secondary: '#C4CED4' },
-      { id: 'PHI', name: 'Philadelphia 76ers', aliases: ['76ers', 'sixers', 'philadelphia'], conf: 'Eastern Conference', accent: '#006BB6', secondary: '#ED174C' },
-      { id: 'TOR', name: 'Toronto Raptors', aliases: ['raptors', 'toronto'], conf: 'Eastern Conference', accent: '#CE1141', secondary: '#A1A1AA' },
-      { id: 'WAS', name: 'Washington Wizards', aliases: ['wizards', 'washington'], conf: 'Eastern Conference', accent: '#E31837', secondary: '#002B5C' },
-      { id: 'DAL', name: 'Dallas Mavericks', aliases: ['mavericks', 'mavs', 'dallas'], conf: 'Western Conference', accent: '#00538C', secondary: '#B8C4CA' },
-      { id: 'DEN', name: 'Denver Nuggets', aliases: ['nuggets', 'denver'], conf: 'Western Conference', accent: '#FEC524', secondary: '#0E2240' },
-      { id: 'GSW', name: 'Golden State Warriors', aliases: ['warriors', 'golden state'], conf: 'Western Conference', accent: '#1D428A', secondary: '#FFC72C' },
-      { id: 'HOU', name: 'Houston Rockets', aliases: ['rockets', 'houston'], conf: 'Western Conference', accent: '#CE1141', secondary: '#C4CED4' },
-      { id: 'LAC', name: 'LA Clippers', aliases: ['clippers', 'la clippers'], conf: 'Western Conference', accent: '#C8102E', secondary: '#1D428A' },
-      { id: 'LAL', name: 'Los Angeles Lakers', aliases: ['lakers', 'la lakers'], conf: 'Western Conference', accent: '#FDB927', secondary: '#552583' },
-      { id: 'MEM', name: 'Memphis Grizzlies', aliases: ['grizzlies', 'memphis'], conf: 'Western Conference', accent: '#5D76A9', secondary: '#12173F' },
-      { id: 'MIN', name: 'Minnesota Timberwolves', aliases: ['timberwolves', 'wolves', 'minnesota'], conf: 'Western Conference', accent: '#78BE20', secondary: '#236192' },
-      { id: 'NOP', name: 'New Orleans Pelicans', aliases: ['pelicans', 'new orleans'], conf: 'Western Conference', accent: '#C8102E', secondary: '#85714D' },
-      { id: 'OKC', name: 'Oklahoma City Thunder', aliases: ['thunder', 'oklahoma city', 'okc'], conf: 'Western Conference', accent: '#007AC1', secondary: '#EF3B24' },
-      { id: 'PHX', name: 'Phoenix Suns', aliases: ['suns', 'phoenix'], conf: 'Western Conference', accent: '#E56020', secondary: '#1D1160' },
-      { id: 'POR', name: 'Portland Trail Blazers', aliases: ['trail blazers', 'blazers', 'portland'], conf: 'Western Conference', accent: '#E03A3E', secondary: '#A1A1AA' },
-      { id: 'SAC', name: 'Sacramento Kings', aliases: ['kings', 'sacramento'], conf: 'Western Conference', accent: '#724C9F', secondary: '#A1A1AA' },
-      { id: 'SAS', name: 'San Antonio Spurs', aliases: ['spurs', 'san antonio'], conf: 'Western Conference', accent: '#C4CED4', secondary: '#71717A' },
-      { id: 'UTA', name: 'Utah Jazz', aliases: ['jazz', 'utah'], conf: 'Western Conference', accent: '#00471B', secondary: '#F9A01B' },
-    ];
+    /* === NBA TEAMS & OFFICIELE BRANDING DATABASE (ALLE 30 TEAMS) === */
+    const NBA_TEAM_BRANDING = {
+      ATL: { id: 'ATL', name: 'Atlanta Hawks', aliases: ['hawks', 'atlanta'], conf: 'Eastern Conference', primary: '#E03A3E', secondary: '#C1D32F', espnSlug: 'atl', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/atl.png' },
+      BOS: { id: 'BOS', name: 'Boston Celtics', aliases: ['celtics', 'boston'], conf: 'Eastern Conference', primary: '#007A33', secondary: '#BA9653', espnSlug: 'bos', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/bos.png' },
+      BKN: { id: 'BKN', name: 'Brooklyn Nets', aliases: ['nets', 'brooklyn'], conf: 'Eastern Conference', primary: '#000000', secondary: '#FFFFFF', espnSlug: 'bkn', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/bkn.png' },
+      CHA: { id: 'CHA', name: 'Charlotte Hornets', aliases: ['hornets', 'charlotte'], conf: 'Eastern Conference', primary: '#1D1160', secondary: '#00788C', espnSlug: 'cha', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/cha.png' },
+      CHI: { id: 'CHI', name: 'Chicago Bulls', aliases: ['bulls', 'chicago'], conf: 'Eastern Conference', primary: '#CE1141', secondary: '#000000', espnSlug: 'chi', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/chi.png' },
+      CLE: { id: 'CLE', name: 'Cleveland Cavaliers', aliases: ['cavaliers', 'cavs', 'cleveland'], conf: 'Eastern Conference', primary: '#860038', secondary: '#FDBB30', espnSlug: 'cle', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/cle.png' },
+      DET: { id: 'DET', name: 'Detroit Pistons', aliases: ['pistons', 'detroit'], conf: 'Eastern Conference', primary: '#C8102E', secondary: '#1D42BA', espnSlug: 'det', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/det.png' },
+      IND: { id: 'IND', name: 'Indiana Pacers', aliases: ['pacers', 'indiana'], conf: 'Eastern Conference', primary: '#002D62', secondary: '#FDBB30', espnSlug: 'ind', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/ind.png' },
+      MIA: { id: 'MIA', name: 'Miami Heat', aliases: ['heat', 'miami'], conf: 'Eastern Conference', primary: '#98002E', secondary: '#F9A01B', espnSlug: 'mia', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/mia.png' },
+      MIL: { id: 'MIL', name: 'Milwaukee Bucks', aliases: ['bucks', 'milwaukee'], conf: 'Eastern Conference', primary: '#00471B', secondary: '#EEE1C6', espnSlug: 'mil', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/mil.png' },
+      NYK: { id: 'NYK', name: 'New York Knicks', aliases: ['knicks', 'new york'], conf: 'Eastern Conference', primary: '#006BB6', secondary: '#F58426', espnSlug: 'ny', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/ny.png' },
+      ORL: { id: 'ORL', name: 'Orlando Magic', aliases: ['magic', 'orlando'], conf: 'Eastern Conference', primary: '#0077C0', secondary: '#C4CED4', espnSlug: 'orl', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/orl.png' },
+      PHI: { id: 'PHI', name: 'Philadelphia 76ers', aliases: ['76ers', 'sixers', 'philadelphia'], conf: 'Eastern Conference', primary: '#006BB6', secondary: '#ED174C', espnSlug: 'phi', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/phi.png' },
+      TOR: { id: 'TOR', name: 'Toronto Raptors', aliases: ['raptors', 'toronto'], conf: 'Eastern Conference', primary: '#CE1141', secondary: '#000000', espnSlug: 'tor', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/tor.png' },
+      WAS: { id: 'WAS', name: 'Washington Wizards', aliases: ['wizards', 'washington'], conf: 'Eastern Conference', primary: '#002B5C', secondary: '#E31837', espnSlug: 'wsh', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/wsh.png' },
+      DAL: { id: 'DAL', name: 'Dallas Mavericks', aliases: ['mavericks', 'mavs', 'dallas'], conf: 'Western Conference', primary: '#00538C', secondary: '#B8C4CA', espnSlug: 'dal', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/dal.png' },
+      DEN: { id: 'DEN', name: 'Denver Nuggets', aliases: ['nuggets', 'denver'], conf: 'Western Conference', primary: '#0E2240', secondary: '#FEC524', espnSlug: 'den', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/den.png' },
+      GSW: { id: 'GSW', name: 'Golden State Warriors', aliases: ['warriors', 'golden state'], conf: 'Western Conference', primary: '#1D428A', secondary: '#FFC72C', espnSlug: 'gs', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/gs.png' },
+      HOU: { id: 'HOU', name: 'Houston Rockets', aliases: ['rockets', 'houston'], conf: 'Western Conference', primary: '#CE1141', secondary: '#C4CED4', espnSlug: 'hou', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/hou.png' },
+      LAC: { id: 'LAC', name: 'LA Clippers', aliases: ['clippers', 'la clippers'], conf: 'Western Conference', primary: '#C8102E', secondary: '#1D428A', espnSlug: 'lac', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/lac.png' },
+      LAL: { id: 'LAL', name: 'Los Angeles Lakers', aliases: ['lakers', 'la lakers'], conf: 'Western Conference', primary: '#552583', secondary: '#FDB927', espnSlug: 'lal', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/lal.png' },
+      MEM: { id: 'MEM', name: 'Memphis Grizzlies', aliases: ['grizzlies', 'memphis'], conf: 'Western Conference', primary: '#5D76A9', secondary: '#12173F', espnSlug: 'mem', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/mem.png' },
+      MIN: { id: 'MIN', name: 'Minnesota Timberwolves', aliases: ['timberwolves', 'wolves', 'minnesota'], conf: 'Western Conference', primary: '#0C2340', secondary: '#78BE20', espnSlug: 'min', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/min.png' },
+      NOP: { id: 'NOP', name: 'New Orleans Pelicans', aliases: ['pelicans', 'new orleans'], conf: 'Western Conference', primary: '#0C2340', secondary: '#C8102E', espnSlug: 'no', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/no.png' },
+      OKC: { id: 'OKC', name: 'Oklahoma City Thunder', aliases: ['thunder', 'oklahoma city', 'okc'], conf: 'Western Conference', primary: '#007AC1', secondary: '#EF3B24', espnSlug: 'okc', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/okc.png' },
+      PHX: { id: 'PHX', name: 'Phoenix Suns', aliases: ['suns', 'phoenix'], conf: 'Western Conference', primary: '#1D1160', secondary: '#E56020', espnSlug: 'phx', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/phx.png' },
+      POR: { id: 'POR', name: 'Portland Trail Blazers', aliases: ['trail blazers', 'blazers', 'portland'], conf: 'Western Conference', primary: '#E03A3E', secondary: '#000000', espnSlug: 'por', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/por.png' },
+      SAC: { id: 'SAC', name: 'Sacramento Kings', aliases: ['kings', 'sacramento'], conf: 'Western Conference', primary: '#5A2D81', secondary: '#63727A', espnSlug: 'sac', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/sac.png' },
+      SAS: { id: 'SAS', name: 'San Antonio Spurs', aliases: ['spurs', 'san antonio'], conf: 'Western Conference', primary: '#000000', secondary: '#C4CED4', espnSlug: 'sa', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/sa.png' },
+      UTA: { id: 'UTA', name: 'Utah Jazz', aliases: ['jazz', 'utah'], conf: 'Western Conference', primary: '#002B5C', secondary: '#F9A01B', espnSlug: 'utah', logoUrl: 'https://a.espncdn.com/i/teamlogos/nba/500/utah.png' }
+    };
+
+    const NBA_TEAMS = Object.values(NBA_TEAM_BRANDING).map(team => ({
+      ...team,
+      accent: team.primary
+    }));
 
     /* === STANDAARD YOUTUBE & PODCAST RSS KANALEN === */
     const DEFAULT_YOUTUBE_CHANNELS = {
@@ -2289,10 +2358,11 @@
       refreshIntervalMin: 30,
       feedSource: 'all',
       tvMode: false,
+      showTeamLogos: true,
       customYoutubeChannels: [],
       podcastFeeds: structuredClone(DEFAULT_PODCAST_FEEDS),
       podcastVolume: 0.85,
-      version: '1.14.0-mobile-drawer'
+      version: '1.16.0-broadcast-polish'
     };
 
     let appState = loadState();
@@ -2511,6 +2581,7 @@
           ? parsed.videoProgressById
           : {},
         youtubeApiKey: cleanYoutubeApiKey,
+        showTeamLogos: typeof parsed.showTeamLogos === 'boolean' ? parsed.showTeamLogos : true,
         watchLaterIds: Array.isArray(parsed.watchLaterIds) ? parsed.watchLaterIds : [],
         customYoutubeChannels: Array.isArray(parsed.customYoutubeChannels) ? parsed.customYoutubeChannels : [],
         podcastFeeds: feeds
@@ -3217,6 +3288,21 @@
       return out;
     }
 
+    function extractEspnTeamVisuals(competitor, teamId) {
+      const teamObj = competitor?.team || {};
+      const baseBrand = NBA_TEAM_BRANDING[teamId] || null;
+      const liveLogo = typeof teamObj.logo === 'string' && teamObj.logo.trim().startsWith('http')
+        ? teamObj.logo.trim()
+        : (Array.isArray(teamObj.logos) && teamObj.logos[0]?.href ? String(teamObj.logos[0].href).trim() : '');
+      const livePrimary = normalizeHexColor(teamObj.color);
+      const liveSecondary = normalizeHexColor(teamObj.alternateColor);
+      return {
+        logoUrl: liveLogo || baseBrand?.logoUrl || '',
+        primary: baseBrand?.primary || livePrimary || '',
+        secondary: baseBrand?.secondary || liveSecondary || ''
+      };
+    }
+
     function parseEspnEventToGame(event, rssGames, channelLabel) {
       const comp = event?.competitions?.[0];
       if (!comp) return null;
@@ -3227,6 +3313,8 @@
 
       const awayTeam = mapEspnTeam(awayComp);
       const homeTeam = mapEspnTeam(homeComp);
+      const awayVisuals = extractEspnTeamVisuals(awayComp, awayTeam.id);
+      const homeVisuals = extractEspnTeamVisuals(homeComp, homeTeam.id);
       const statusType = comp.status?.type || event.status?.type || {};
       const statusState = statusType.state || 'pre'; // 'pre' | 'in' | 'post'
 
@@ -3296,13 +3384,19 @@
           id: awayTeam.id,
           name: awayTeam.name,
           record: awayComp.records?.[0]?.summary || 'NBA',
-          score: awayScore ?? '-'
+          score: awayScore ?? '-',
+          logoUrl: awayVisuals.logoUrl,
+          primary: awayVisuals.primary,
+          secondary: awayVisuals.secondary
         },
         home: {
           id: homeTeam.id,
           name: homeTeam.name,
           record: homeComp.records?.[0]?.summary || 'NBA',
-          score: homeScore ?? '-'
+          score: homeScore ?? '-',
+          logoUrl: homeVisuals.logoUrl,
+          primary: homeVisuals.primary,
+          secondary: homeVisuals.secondary
         },
         status: statusLabel,
         statusState,
@@ -4086,6 +4180,7 @@
       document.getElementById('theater-external-link').href = `https://www.youtube.com/watch?v=${ep.youtubeVideoId}`;
       document.getElementById('theater-fallback-query').textContent = ep.title;
       document.getElementById('theater-fallback-next-btn').classList.add('hidden');
+      updateTheaterMatchupUi(null);
       setTheaterDossierVisibility(false);
       renderTheaterRecapSwitcher(null, ep.youtubeVideoId);
 
@@ -4178,6 +4273,11 @@
                     style="background-color: var(--team-accent-soft); color: var(--team-accent);">
                 ${idx + 1}
               </span>
+
+              <div class="flex items-center gap-1 shrink-0" aria-hidden="true">
+                ${renderTeamCrest(game.away.id, game.away, { size: 'xs' })}
+                ${renderTeamCrest(game.home.id, game.home, { size: 'xs' })}
+              </div>
 
               <div class="min-w-0">
                 <p class="text-base font-bold truncate" style="color: var(--text-primary);">
@@ -4291,10 +4391,9 @@
           : favTeams.map(teamId => {
               const team = getTeamById(teamId);
               const label = team ? `${team.id} · ${team.name}` : teamId;
-              const accent = team ? team.accent : '#3B82F6';
               return `
-                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#262626] border border-white/15 text-white">
-                  <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: ${accent};"></span>
+                <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#262626] border border-white/15 text-white">
+                  ${renderTeamCrest(teamId, null, { size: 'xs' })}
                   <span>${label}</span>
                   <button type="button"
                           data-dpad="settings"
@@ -4420,7 +4519,11 @@
           updateGlobalSpoilerButton();
           applyTvMode(appState.tvMode);
           updateYoutubeApiSettingsUi();
+          const logoToggle = document.getElementById('setting-show-team-logos');
+          if (logoToggle) logoToggle.checked = appState.showTeamLogos !== false;
           renderSettingsLists();
+          renderGames();
+          renderWatchlist();
           setupAutoRefreshTimer();
           switchView(appState.defaultView || 'games');
           loadGamesFeed(false);
@@ -4451,6 +4554,8 @@
     function openSettingsModal() {
       document.getElementById('setting-default-view').value = appState.defaultView || 'games';
       document.getElementById('setting-refresh-interval').value = String(appState.refreshIntervalMin || 30);
+      const logoToggle = document.getElementById('setting-show-team-logos');
+      if (logoToggle) logoToggle.checked = appState.showTeamLogos !== false;
       updateYoutubeApiSettingsUi();
       renderSettingsLists();
       updatePwaUiState();
@@ -4754,28 +4859,89 @@
       if (viewName === 'podcasts') renderPodcasts();
     }
 
-    /* === KLEUR & CONTRAST HULPFUNCTIES === */
+    /* === KLEUR, LOGO & CONTRAST HULPFUNCTIES === */
+    function normalizeHexColor(rawHex) {
+      if (typeof rawHex !== 'string') return '';
+      const cleaned = rawHex.trim().replace(/^#/, '');
+      if (/^[0-9A-Fa-f]{3}$/.test(cleaned)) {
+        return '#' + cleaned.split('').map(c => c + c).join('').toUpperCase();
+      }
+      return /^[0-9A-Fa-f]{6}$/.test(cleaned) ? `#${cleaned.toUpperCase()}` : '';
+    }
+
+    function parseHexRgb(hex) {
+      const normalized = normalizeHexColor(hex) || '#3B82F6';
+      const clean = normalized.slice(1);
+      return [
+        parseInt(clean.substring(0, 2), 16),
+        parseInt(clean.substring(2, 4), 16),
+        parseInt(clean.substring(4, 6), 16)
+      ];
+    }
+
     function hexToRgba(hex, alpha) {
-      const clean = hex.replace('#', '');
-      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
-      const r = parseInt(full.substring(0, 2), 16);
-      const g = parseInt(full.substring(2, 4), 16);
-      const b = parseInt(full.substring(4, 6), 16);
+      const [r, g, b] = parseHexRgb(hex);
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
+    function blendHex(hexA, hexB, ratio = 0.5) {
+      const [r1, g1, b1] = parseHexRgb(hexA);
+      const [r2, g2, b2] = parseHexRgb(hexB);
+      const t = Math.max(0, Math.min(1, ratio));
+      const r = Math.round(r1 + (r2 - r1) * t);
+      const g = Math.round(g1 + (g2 - g1) * t);
+      const b = Math.round(b1 + (b2 - b1) * t);
+      return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function getHexLuminance(hex) {
+      const [r, g, b] = parseHexRgb(hex).map(v => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
     function getContrastTextColor(hex) {
-      const clean = hex.replace('#', '');
-      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
-      const r = parseInt(full.substring(0, 2), 16);
-      const g = parseInt(full.substring(2, 4), 16);
-      const b = parseInt(full.substring(4, 6), 16);
+      const [r, g, b] = parseHexRgb(hex);
       const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
       return luminance > 0.62 ? '#111827' : '#FFFFFF';
     }
 
     function getTeamById(teamId) {
-      return NBA_TEAMS.find(t => t.id === teamId) || null;
+      return NBA_TEAM_BRANDING[teamId]
+        ? { ...NBA_TEAM_BRANDING[teamId], accent: NBA_TEAM_BRANDING[teamId].primary }
+        : (NBA_TEAMS.find(t => t.id === teamId) || null);
+    }
+
+    function getTeamBranding(teamId, teamMeta = null) {
+      const base = NBA_TEAM_BRANDING[teamId] || null;
+      const primary = normalizeHexColor(base?.primary || teamMeta?.primary || teamMeta?.accent) || '#3B82F6';
+      const secondary = normalizeHexColor(base?.secondary || teamMeta?.secondary) || '#94A3B8';
+      const logoUrl = (teamMeta && typeof teamMeta.logoUrl === 'string' && teamMeta.logoUrl.startsWith('http'))
+        ? teamMeta.logoUrl
+        : (base?.logoUrl || '');
+      return {
+        id: teamId || 'NBA',
+        name: teamMeta?.name || base?.name || teamId || 'NBA Team',
+        conf: base?.conf || '',
+        primary,
+        secondary,
+        logoUrl
+      };
+    }
+
+    function getReadableTeamAccent(primaryHex, secondaryHex, isDark) {
+      const pLum = getHexLuminance(primaryHex);
+      const sLum = getHexLuminance(secondaryHex);
+      if (isDark) {
+        if (pLum >= 0.12) return primaryHex;
+        if (sLum >= 0.12) return secondaryHex;
+        return blendHex(primaryHex, '#FFFFFF', 0.42);
+      }
+      if (pLum <= 0.72) return primaryHex;
+      if (sLum <= 0.72) return secondaryHex;
+      return '#1D4ED8';
     }
 
     function getGameById(gameId) {
@@ -4822,11 +4988,13 @@
 
     function applyTeamBranding(teamId) {
       const root = document.documentElement;
+      const isDark = root.classList.contains('dark');
       const team = getTeamById(teamId);
       const banner = document.getElementById('selected-team-bar');
       const nameEl = document.getElementById('selected-team-name');
       const confEl = document.getElementById('selected-team-conference');
-      const swatchEl = document.getElementById('selected-team-swatch');
+      const crestEl = document.getElementById('selected-team-crest');
+      const swatchesEl = document.getElementById('selected-team-swatches');
 
       if (!team) {
         root.style.setProperty('--team-accent', '#3B82F6');
@@ -4834,20 +5002,38 @@
         root.style.setProperty('--team-accent-glow', 'rgba(59, 130, 246, 0.45)');
         root.style.setProperty('--team-accent-soft', 'rgba(59, 130, 246, 0.14)');
         root.style.setProperty('--team-accent-contrast', '#FFFFFF');
-        banner.classList.add('hidden');
+        if (crestEl) crestEl.innerHTML = '';
+        if (swatchesEl) swatchesEl.innerHTML = '';
+        if (banner) {
+          banner.style.boxShadow = '';
+          banner.classList.add('hidden');
+        }
         return;
       }
 
-      root.style.setProperty('--team-accent', team.accent);
-      root.style.setProperty('--team-accent-secondary', team.secondary);
-      root.style.setProperty('--team-accent-glow', hexToRgba(team.accent, 0.48));
-      root.style.setProperty('--team-accent-soft', hexToRgba(team.accent, 0.15));
-      root.style.setProperty('--team-accent-contrast', getContrastTextColor(team.accent));
+      const brand = getTeamBranding(team.id);
+      const readableAccent = getReadableTeamAccent(brand.primary, brand.secondary, isDark);
+      const secondaryAccent = getReadableTeamAccent(brand.secondary, brand.primary, isDark);
 
-      nameEl.textContent = team.name;
-      confEl.textContent = team.conf;
-      swatchEl.style.backgroundColor = team.accent;
-      banner.classList.remove('hidden');
+      root.style.setProperty('--team-accent', readableAccent);
+      root.style.setProperty('--team-accent-secondary', secondaryAccent);
+      root.style.setProperty('--team-accent-glow', hexToRgba(readableAccent, 0.44));
+      root.style.setProperty('--team-accent-soft', hexToRgba(readableAccent, 0.16));
+      root.style.setProperty('--team-accent-contrast', getContrastTextColor(readableAccent));
+
+      if (crestEl) crestEl.innerHTML = renderTeamCrest(brand.id, null, { size: 'sm' });
+      if (nameEl) nameEl.textContent = brand.name;
+      if (confEl) confEl.textContent = brand.conf;
+      if (swatchesEl) {
+        swatchesEl.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-sm border border-white/25 inline-block" style="background-color: ${brand.primary};"></span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-white/25 inline-block" style="background-color: ${brand.secondary};"></span>
+        `;
+      }
+      if (banner) {
+        banner.style.boxShadow = `inset 0 2px 0 0 ${readableAccent}`;
+        banner.classList.remove('hidden');
+      }
     }
 
     /* === DARK / LIGHT THEME MODULE === */
@@ -4870,13 +5056,13 @@
 
       if (theme === 'dark') {
         htmlEl.classList.add('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#121212');
+        if (metaTheme) metaTheme.setAttribute('content', '#0B0E14');
         if (iconContainer) iconContainer.innerHTML = sunSvg;
         if (mobileIconContainer) mobileIconContainer.innerHTML = sunSvg;
         if (mobileLabelEl) mobileLabelEl.textContent = 'Lichte modus';
       } else {
         htmlEl.classList.remove('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#F3F4F6');
+        if (metaTheme) metaTheme.setAttribute('content', '#F1F4F8');
         if (iconContainer) iconContainer.innerHTML = moonSvg;
         if (mobileIconContainer) mobileIconContainer.innerHTML = moonSvg;
         if (mobileLabelEl) mobileLabelEl.textContent = 'Donkere modus';
@@ -5826,11 +6012,56 @@
       openTheaterPlayer(game.id, videoId);
     }
 
+    function updateTheaterMatchupUi(game) {
+      const dockCrests = document.getElementById('theater-matchup-crests');
+      const dossierMatchup = document.getElementById('theater-dossier-matchup');
+
+      if (!game || !game.away || !game.home) {
+        if (dockCrests) {
+          dockCrests.innerHTML = '';
+          dockCrests.classList.add('hidden');
+          dockCrests.classList.remove('flex');
+        }
+        if (dossierMatchup) {
+          dossierMatchup.innerHTML = '';
+          dossierMatchup.classList.add('hidden');
+          dossierMatchup.classList.remove('flex');
+        }
+        return;
+      }
+
+      if (dockCrests) {
+        dockCrests.innerHTML = `
+          ${renderTeamCrest(game.away.id, game.away, { size: 'sm', forceDarkSurface: true })}
+          <span class="text-[11px] font-bold text-zinc-400 px-0.5">@</span>
+          ${renderTeamCrest(game.home.id, game.home, { size: 'sm', forceDarkSurface: true })}
+        `;
+        dockCrests.classList.remove('hidden');
+        dockCrests.classList.add('flex');
+      }
+
+      if (dossierMatchup) {
+        dossierMatchup.innerHTML = `
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
+            ${renderTeamCrest(game.away.id, game.away, { size: 'sm', forceDarkSurface: true })}
+            <span class="text-xs font-extrabold tracking-wide text-zinc-100 tabular-nums">${game.away.id}</span>
+            <span class="text-xs font-semibold text-zinc-500 px-1">@</span>
+            <span class="text-xs font-extrabold tracking-wide text-zinc-100 tabular-nums">${game.home.id}</span>
+            ${renderTeamCrest(game.home.id, game.home, { size: 'sm', forceDarkSurface: true })}
+          </div>
+        `;
+        dossierMatchup.classList.remove('hidden');
+        dossierMatchup.classList.add('flex');
+      }
+    }
+
     function showTheaterFallbackOverlay(mode, game, failedVideoId = null) {
       const overlay = document.getElementById('theater-fallback-overlay');
       const heading = document.getElementById('theater-fallback-heading');
       const desc = document.getElementById('theater-fallback-desc');
       if (!overlay) return;
+
+      updateTheaterMatchupUi(game);
 
       theaterSearchVariants = buildSearchVariantsForGame(game);
       if (theaterActiveVariantIdx >= theaterSearchVariants.length) {
@@ -6143,6 +6374,7 @@
         : 'Spoiler-vrije modus · Samenvatting in app';
       document.getElementById('theater-footer-hint').innerHTML = 'Scrol gerust omlaag voor boxscores: speler zweeft mee rechtsonder. Sluit automatisch bij einde (<code class="font-mono text-zinc-300">onStateChange === 0</code>).';
       document.getElementById('theater-external-link').href = `https://www.youtube.com/watch?v=${chosenRecap.videoId}`;
+      updateTheaterMatchupUi(game);
       setTheaterDossierVisibility(false);
       renderTheaterRecapSwitcher(game, chosenRecap.videoId);
       renderGames();
@@ -6424,6 +6656,7 @@
       if (shell) shell.classList.remove('is-tv-fullscreen', 'is-floating-pip');
       if (slot) slot.style.minHeight = '';
       if (dockSection) dockSection.classList.add('hidden');
+      updateTheaterMatchupUi(null);
       setTheaterDossierVisibility(false);
 
       if (ytPlayer && typeof ytPlayer.destroy === 'function') {
@@ -6490,12 +6723,12 @@
     }
 
     function renderBoxscoreData(game) {
-      document.getElementById('bs-away-crest').innerHTML = renderTeamCrest(game.away.id);
+      document.getElementById('bs-away-crest').innerHTML = renderTeamCrest(game.away.id, game.away, { forceDarkSurface: true });
       document.getElementById('bs-away-name').textContent = game.away.name;
       document.getElementById('bs-away-record').textContent = `Uit · ${game.away.record}`;
       document.getElementById('bs-away-score').textContent = game.away.score;
 
-      document.getElementById('bs-home-crest').innerHTML = renderTeamCrest(game.home.id);
+      document.getElementById('bs-home-crest').innerHTML = renderTeamCrest(game.home.id, game.home, { forceDarkSurface: true });
       document.getElementById('bs-home-name').textContent = game.home.name;
       document.getElementById('bs-home-record').textContent = `Thuis · ${game.home.record}`;
       document.getElementById('bs-home-score').textContent = game.home.score;
@@ -6852,15 +7085,96 @@
     }
 
     /* === WEDSTRIJDEN RENDERING === */
-    function renderTeamCrest(teamId) {
-      const team = getTeamById(teamId);
-      const bg = team ? hexToRgba(team.accent, 0.16) : 'rgba(148, 163, 184, 0.16)';
-      const border = team ? hexToRgba(team.accent, 0.42) : 'rgba(148, 163, 184, 0.32)';
-      const color = team ? team.accent : '#94A3B8';
+    window.handleTeamLogoError = function handleTeamLogoError(imgEl) {
+      if (!imgEl) return;
+      imgEl.style.display = 'none';
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      const fallbackBg = parent.getAttribute('data-fallback-bg') || '#1E293B';
+      const fallbackFg = parent.getAttribute('data-fallback-fg') || '#FFFFFF';
+      const fallbackBorder = parent.getAttribute('data-fallback-border') || 'rgba(255,255,255,0.28)';
+      parent.style.background = fallbackBg;
+      parent.style.borderColor = fallbackBorder;
+      parent.style.color = fallbackFg;
+      const textBadge = imgEl.nextElementSibling;
+      if (textBadge) textBadge.classList.remove('hidden');
+    };
+
+    function renderTeamCrest(teamId, teamMeta = null, options = {}) {
+      const brand = getTeamBranding(teamId, teamMeta);
+      const size = options.size || 'md';
+      const isDark = options.forceDarkSurface || document.documentElement.classList.contains('dark');
+      const showLogos = appState.showTeamLogos !== false && Boolean(brand.logoUrl);
+
+      const sizeConfig = size === 'xs'
+        ? { box: 'w-6 h-6 rounded-md tv-team-crest--xs', img: 'w-5 h-5', px: 20, txt: 'text-[9px]' }
+        : size === 'sm'
+          ? { box: 'w-9 h-9 rounded-lg', img: 'w-7 h-7', px: 28, txt: 'text-xs' }
+          : { box: 'w-11 h-11 sm:w-12 sm:h-12 rounded-xl', img: 'w-9 h-9', px: 36, txt: 'text-xs sm:text-sm' };
+
+      const primary = brand.primary;
+      const secondary = brand.secondary;
+      const primaryLum = getHexLuminance(primary);
+      const secondaryLum = getHexLuminance(secondary);
+
+      // Zorg voor strak contrast op donkere achtergronden (o.a. BKN #000000, SAS #000000, UTA, DEN, MIN)
+      const visibleBorder = isDark
+        ? (primaryLum >= 0.09 ? primary : (secondaryLum >= 0.14 ? secondary : blendHex(primary, '#FFFFFF', 0.45)))
+        : (primaryLum <= 0.78 ? primary : secondary);
+
+      const fallbackText = getContrastTextColor(primary);
+      const fallbackBorder = isDark && primaryLum < 0.08
+        ? (secondaryLum >= 0.16 ? secondary : 'rgba(255,255,255,0.45)')
+        : (secondaryLum >= 0.14 || !isDark ? secondary : 'rgba(255,255,255,0.28)');
+
+      const glowHex = primaryLum >= 0.09
+        ? primary
+        : (secondaryLum >= 0.14 ? secondary : blendHex(primary, '#FFFFFF', 0.45));
+      const glowRadius = size === 'xs' ? '6px' : (size === 'sm' ? '10px' : '14px');
+      const glowOpacity = isDark ? 0.22 : 0.15;
+      const crestShadow = `0 0 ${glowRadius} ${hexToRgba(glowHex, glowOpacity)}, 0 2px 6px rgba(0,0,0,0.22)`;
+
+      const plateBg = isDark
+        ? `radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.98) 45%, ${blendHex('#F1F5F9', glowHex, 0.10)} 100%)`
+        : `radial-gradient(circle at 50% 35%, #FFFFFF 55%, ${blendHex('#FFFFFF', glowHex, 0.06)} 100%)`;
+
+      const dualColorBar = `<span class="tv-team-crest-bar" style="background: linear-gradient(90deg, ${primary} 56%, ${secondary} 56%);" aria-hidden="true"></span>`;
+
+      if (showLogos) {
+        return `
+          <div class="tv-team-crest ${sizeConfig.box}"
+               title="${brand.name}"
+               data-team-id="${brand.id}"
+               data-fallback-bg="${primary}"
+               data-fallback-fg="${fallbackText}"
+               data-fallback-border="${fallbackBorder}"
+               style="background: ${plateBg}; border: 2px solid ${visibleBorder}; box-shadow: ${crestShadow};">
+            <img src="${brand.logoUrl}"
+                 alt="${brand.name} logo"
+                 width="${sizeConfig.px}"
+                 height="${sizeConfig.px}"
+                 loading="lazy"
+                 decoding="async"
+                 referrerpolicy="no-referrer"
+                 class="${sizeConfig.img} object-contain relative z-[1] pb-0.5"
+                 onerror="handleTeamLogoError(this)" />
+            <span class="hidden ${sizeConfig.txt} font-extrabold tracking-tight tabular-nums leading-none relative z-[1]">
+              ${brand.id}
+            </span>
+            ${dualColorBar}
+          </div>
+        `;
+      }
+
       return `
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-bold text-sm tracking-tight shrink-0 tabular-nums"
-             style="background-color: ${bg}; border: 1px solid ${border}; color: ${color};">
-          ${teamId}
+        <div class="tv-team-crest ${sizeConfig.box}"
+             title="${brand.name}"
+             data-team-id="${brand.id}"
+             style="background-color: ${primary}; border: 2px solid ${fallbackBorder}; color: ${fallbackText}; box-shadow: ${crestShadow};">
+          <span class="${sizeConfig.txt} font-extrabold tracking-tight tabular-nums leading-none relative z-[1]">
+            ${brand.id}
+          </span>
+          ${dualColorBar}
         </div>
       `;
     }
@@ -7018,17 +7332,43 @@
           ? `Aankomend duel om ${game.tipoff} (Belgische tijd).`
           : `${game.away.name} op bezoek bij ${game.home.name}.`;
 
+        const searchSvg = `
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        `;
+
+        const linkSvg = `
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        `;
+
+        const playSvg = `
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+        `;
+
+        const checkSvg = `
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+
         return `
-          <article class="hub-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 ${isFavGame ? 'is-favorite-matchup' : ''}"
+          <article class="hub-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 ${isFavGame ? 'is-favorite-matchup' : ''} ${isPlayingThisGame ? 'is-active-playing' : ''}"
                    data-game-id="${game.id}">
 
             <div>
-              <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-start justify-between gap-3 mb-3.5">
                 <div class="flex flex-col gap-1.5 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 text-xs" style="color: var(--text-muted);">
-                    <span class="font-medium" style="color: var(--text-secondary);">${statusText}</span>
+                  <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums" style="color: var(--text-muted);">
+                    <span class="font-semibold" style="color: var(--text-secondary);">${statusText}</span>
                     <span aria-hidden="true">·</span>
-                    <span>${game.tipoff}</span>
+                    <span class="tabular-nums">${game.tipoff}</span>
                     ${isFavGame ? `<span aria-hidden="true">·</span><span class="font-bold" style="color: var(--team-accent);">★ Favoriet</span>` : ''}
                   </div>
                   ${classicBadgesHtml ? `<div class="flex flex-wrap items-center gap-2 mt-0.5">${classicBadgesHtml}</div>` : ''}
@@ -7049,95 +7389,99 @@
                 </button>
               </div>
 
-              <div class="flex flex-col gap-3">
-                <div class="flex items-center justify-between gap-3 py-1">
-                  <div class="flex items-center gap-3 min-w-0">
-                    ${renderTeamCrest(game.away.id)}
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2">
-                        <p class="text-base sm:text-lg font-bold truncate ${scoreVisible && awayWon ? '' : 'opacity-90'}">
-                          ${game.away.name}
-                        </p>
-                        <button type="button"
-                                data-dpad="card"
-                                data-action="toggle-follow-team"
-                                data-team-id="${game.away.id}"
-                                aria-pressed="${awayFollowed}"
-                                aria-label="${awayFollowed ? 'Ontvolg ' + game.away.name : 'Volg ' + game.away.name}"
-                                title="${awayFollowed ? 'Favoriet team (klik om los te maken)' : 'Pin team als favoriet'}"
-                                class="fav-star-btn rounded-lg cursor-pointer shrink-0 ${awayFollowed ? 'is-followed' : ''}">
-                          ${starSvg(awayFollowed)}
-                        </button>
-                      </div>
-                      <p class="text-xs tabular-nums" style="color: var(--text-muted);">
-                        Uit · ${game.away.record}
+              <div class="flex flex-col gap-2.5 sm:gap-3">
+                <div class="flex items-center justify-between gap-2 sm:gap-3 py-1">
+                  <div class="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+                    ${renderTeamCrest(game.away.id, game.away)}
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[15px] sm:text-[17px] font-bold leading-[1.22] line-clamp-2 sm:truncate ${scoreVisible && awayWon ? '' : 'opacity-95'}">
+                        ${game.away.name}
+                      </p>
+                      <p class="text-xs tabular-nums mt-0.5" style="color: var(--text-muted);">
+                        Uit · <span class="tabular-nums font-medium">${game.away.record}</span>
                       </p>
                     </div>
                   </div>
-                  <div class="score-box text-right shrink-0">
-                    ${scoreVisible
-                      ? `<span class="font-mono text-2xl sm:text-3xl font-bold tabular-nums ${awayWon ? '' : 'opacity-55'}">${game.away.score}</span>`
-                      : `<span class="score-masked font-mono text-xl sm:text-2xl font-bold px-3 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)]" style="color: var(--text-muted);" aria-label="Score verborgen">•••</span>`
-                    }
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button"
+                            data-dpad="card"
+                            data-action="toggle-follow-team"
+                            data-team-id="${game.away.id}"
+                            aria-pressed="${awayFollowed}"
+                            aria-label="${awayFollowed ? 'Ontvolg ' + game.away.name : 'Volg ' + game.away.name}"
+                            title="${awayFollowed ? 'Favoriet team (klik om los te maken)' : 'Pin team als favoriet'}"
+                            class="fav-star-btn rounded-xl cursor-pointer shrink-0 ${awayFollowed ? 'is-followed' : ''}">
+                      ${starSvg(awayFollowed)}
+                    </button>
+                    <div class="score-box text-right shrink-0 min-h-[44px] flex items-center justify-end">
+                      ${scoreVisible
+                        ? `<span class="font-mono text-xl sm:text-3xl font-bold tabular-nums min-w-[2.6rem] text-right ${awayWon ? '' : 'opacity-55'}">${game.away.score}</span>`
+                        : `<span class="score-masked font-mono text-base sm:text-xl font-bold px-2.5 sm:px-3 min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] tabular-nums" style="color: var(--text-muted);" aria-label="Score verborgen">•••</span>`
+                      }
+                    </div>
                   </div>
                 </div>
 
                 <div class="h-px w-full bg-[var(--border-subtle)]" aria-hidden="true"></div>
 
-                <div class="flex items-center justify-between gap-3 py-1">
-                  <div class="flex items-center gap-3 min-w-0">
-                    ${renderTeamCrest(game.home.id)}
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2">
-                        <p class="text-base sm:text-lg font-bold truncate ${scoreVisible && homeWon ? '' : 'opacity-90'}">
-                          ${game.home.name}
-                        </p>
-                        <button type="button"
-                                data-dpad="card"
-                                data-action="toggle-follow-team"
-                                data-team-id="${game.home.id}"
-                                aria-pressed="${homeFollowed}"
-                                aria-label="${homeFollowed ? 'Ontvolg ' + game.home.name : 'Volg ' + game.home.name}"
-                                title="${homeFollowed ? 'Favoriet team (klik om los te maken)' : 'Pin team als favoriet'}"
-                                class="fav-star-btn rounded-lg cursor-pointer shrink-0 ${homeFollowed ? 'is-followed' : ''}">
-                          ${starSvg(homeFollowed)}
-                        </button>
-                      </div>
-                      <p class="text-xs tabular-nums" style="color: var(--text-muted);">
-                        Thuis · ${game.home.record}
+                <div class="flex items-center justify-between gap-2 sm:gap-3 py-1">
+                  <div class="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+                    ${renderTeamCrest(game.home.id, game.home)}
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[15px] sm:text-[17px] font-bold leading-[1.22] line-clamp-2 sm:truncate ${scoreVisible && homeWon ? '' : 'opacity-95'}">
+                        ${game.home.name}
+                      </p>
+                      <p class="text-xs tabular-nums mt-0.5" style="color: var(--text-muted);">
+                        Thuis · <span class="tabular-nums font-medium">${game.home.record}</span>
                       </p>
                     </div>
                   </div>
-                  <div class="score-box text-right shrink-0">
-                    ${scoreVisible
-                      ? `<span class="font-mono text-2xl sm:text-3xl font-bold tabular-nums ${homeWon ? '' : 'opacity-55'}">${game.home.score}</span>`
-                      : `<span class="score-masked font-mono text-xl sm:text-2xl font-bold px-3 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)]" style="color: var(--text-muted);" aria-label="Score verborgen">•••</span>`
-                    }
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button"
+                            data-dpad="card"
+                            data-action="toggle-follow-team"
+                            data-team-id="${game.home.id}"
+                            aria-pressed="${homeFollowed}"
+                            aria-label="${homeFollowed ? 'Ontvolg ' + game.home.name : 'Volg ' + game.home.name}"
+                            title="${homeFollowed ? 'Favoriet team (klik om los te maken)' : 'Pin team als favoriet'}"
+                            class="fav-star-btn rounded-xl cursor-pointer shrink-0 ${homeFollowed ? 'is-followed' : ''}">
+                      ${starSvg(homeFollowed)}
+                    </button>
+                    <div class="score-box text-right shrink-0 min-h-[44px] flex items-center justify-end">
+                      ${scoreVisible
+                        ? `<span class="font-mono text-xl sm:text-3xl font-bold tabular-nums min-w-[2.6rem] text-right ${homeWon ? '' : 'opacity-55'}">${game.home.score}</span>`
+                        : `<span class="score-masked font-mono text-base sm:text-xl font-bold px-2.5 sm:px-3 min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] tabular-nums" style="color: var(--text-muted);" aria-label="Score verborgen">•••</span>`
+                      }
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] text-xs sm:text-sm" style="color: var(--text-secondary);">
+              <div class="mt-3.5 pt-3 border-t border-[var(--border-subtle)] text-xs sm:text-sm" style="color: var(--text-secondary);">
                 <p class="leading-relaxed">
                   ${scoreVisible ? game.topPerformersSpoiler : (game.spoilerSafeTeaser || neutralSummary)}
                 </p>
-                <p class="text-xs mt-1" style="color: var(--text-muted);">
+                <p class="text-xs mt-1 tabular-nums" style="color: var(--text-muted);">
                   ${game.arena} · ${recaps.length > 0 ? `${recaps.length} bron${recaps.length === 1 ? '' : 'nen'} beschikbaar` : game.durationRecap}
                 </p>
               </div>
             </div>
 
             <!-- Wedstrijd-dossier voor Samenvattingen (bronkeuze direct bij de wedstrijd + bekeken-status) -->
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3 space-y-2">
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80 p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-semibold" style="color: var(--text-primary);">
-                  Samenvattingen-dossier ${recaps.length > 0 ? `(${recaps.length})` : ''}
+                <span class="inline-flex items-center gap-1.5 font-semibold tracking-tight tabular-nums" style="color: var(--text-primary);">
+                  <svg class="w-3.5 h-3.5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+                  </svg>
+                  <span>Samenvattingen-dossier ${recaps.length > 0 ? `(${recaps.length})` : ''}</span>
                 </span>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 tabular-nums">
                   ${isPlayingThisGame
-                    ? `<span class="font-semibold" style="color: var(--team-accent);">● Geladen in speler</span>`
+                    ? `<span class="font-semibold" style="color: var(--team-accent);">Geladen in speler</span>`
                     : (watchedRecapCount > 0
-                        ? `<span style="color: var(--text-muted);">✓ ${watchedRecapCount}/${recaps.length} bekeken</span>`
+                        ? `<span class="inline-flex items-center gap-1 font-medium" style="color: var(--text-secondary);">${checkSvg}<span>${watchedRecapCount}/${recaps.length} bekeken</span></span>`
                         : `<span style="color: var(--text-muted);">${recaps.length > 0 ? (recaps.length > 1 ? 'Kies bron &amp; speel af' : 'Klaar in eigen speler') : (game.statusState === 'pre' ? 'Beschikbaar na duel' : 'Zoek of plak link')}</span>`)
                   }
                   ${recaps.length > 0 ? `
@@ -7146,9 +7490,13 @@
                             data-action="open-search-dossier"
                             data-game-id="${game.id}"
                             title="Open in-app zoek-dossier of koppel extra YouTube-link"
-                            class="min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                            class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
                             style="color: var(--text-secondary);">
-                      + Zoek
+                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <span>Zoek</span>
                     </button>
                   ` : ''}
                 </div>
@@ -7160,16 +7508,18 @@
                           data-dpad="card"
                           data-action="quick-search-recap"
                           data-game-id="${game.id}"
-                          class="btn-team-accent flex-1 min-w-0 min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center text-center sm:whitespace-nowrap cursor-pointer transition-colors">
-                    🔍 Zoek recap in app (YouTube API &amp; RSS)
+                          class="btn-team-accent flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 text-center sm:whitespace-nowrap cursor-pointer">
+                    ${searchSvg}
+                    <span>Zoek recap in app</span>
                   </button>
                   <button type="button"
                           data-dpad="card"
                           data-action="open-fallback-dossier"
                           data-game-id="${game.id}"
-                          class="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                          class="min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                           style="color: var(--text-primary);">
-                    Link plakken
+                    ${linkSvg}
+                    <span>Link plakken</span>
                   </button>
                 </div>
               ` : (recaps.length > 1 ? (() => {
@@ -7184,7 +7534,7 @@
                               data-dpad="card"
                               data-action="select-recap-source"
                               data-game-id="${game.id}"
-                              class="w-full min-w-0 min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] cursor-pointer"
+                              class="w-full min-w-0 min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] cursor-pointer tabular-nums"
                               style="color: var(--text-primary);">
                         ${recaps.map(recap => {
                           const recapWatched = isRecapWatched(recap.videoId);
@@ -7205,8 +7555,8 @@
                               data-game-id="${game.id}"
                               data-video-id="${selectedRecapId}"
                               aria-label="Speel ${selectedRecap.neutralTitle} in CourtSide Hub speler"
-                              class="btn-team-accent flex-1 min-w-0 min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                        <span>▶</span>
+                              class="btn-team-accent flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer">
+                        ${playSvg}
                         <span class="truncate">${activeRecapSelected ? 'Speelt nu in speler' : `Speel: ${selectedRecap.label}`}</span>
                       </button>
                       <button type="button"
@@ -7217,11 +7567,11 @@
                               aria-pressed="${selectedWatched}"
                               aria-label="${selectedWatched ? 'Markeer gekozen samenvatting als onbekeken' : 'Markeer gekozen samenvatting als bekeken'}"
                               title="${selectedWatched ? 'Bekeken (klik om te resetten)' : 'Markeer deze recap als bekeken'}"
-                              class="min-h-[44px] min-w-[44px] px-2.5 rounded-lg border text-xs font-semibold shrink-0 cursor-pointer transition-colors flex items-center justify-center"
+                              class="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border text-xs font-semibold shrink-0 cursor-pointer transition-colors inline-flex items-center justify-center"
                               style="${selectedWatched
                                 ? 'border-color: var(--team-accent); background-color: var(--team-accent-soft); color: var(--team-accent);'
                                 : 'border-color: var(--border-subtle); background-color: var(--bg-card); color: var(--text-muted);'}">
-                        ✓
+                        ${checkSvg}
                       </button>
                     </div>
                   </div>
@@ -7232,7 +7582,7 @@
                 const recapWatched = isRecapWatched(recap.videoId);
                 const safeTooltip = scoreVisible && recap.rawTitle ? recap.rawTitle.replace(/"/g, '&quot;') : recap.neutralTitle.replace(/"/g, '&quot;');
                 return `
-                  <div class="flex items-center gap-2 rounded-lg border px-2.5 py-1 transition-colors"
+                  <div class="flex items-center gap-2 rounded-xl border px-2.5 py-1 transition-colors"
                        style="${isActiveRecap
                          ? 'border-color: var(--team-accent); background-color: var(--team-accent-soft);'
                          : 'border-color: var(--border-subtle); background-color: var(--bg-card);'}">
@@ -7244,13 +7594,13 @@
                             title="${safeTooltip}"
                             aria-label="Speel ${recap.neutralTitle} in CourtSide Hub speler"
                             class="flex-1 min-w-0 min-h-[44px] text-left flex items-center justify-between gap-2 py-1 cursor-pointer">
-                      <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-6 h-6 rounded-md flex items-center justify-center shrink-0 text-[11px]"
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0"
                               style="background-color: var(--team-accent); color: var(--team-accent-contrast);">
-                          ▶
+                          ${playSvg}
                         </span>
                         <div class="min-w-0">
-                          <p class="text-xs font-semibold truncate" style="color: var(--text-primary);">
+                          <p class="text-xs font-semibold truncate tabular-nums" style="color: var(--text-primary);">
                             ${recap.label}
                           </p>
                           <p class="text-[11px] truncate" style="color: var(--text-muted);">
@@ -7271,25 +7621,25 @@
                             aria-pressed="${recapWatched}"
                             aria-label="${recapWatched ? 'Markeer samenvatting als onbekeken' : 'Markeer samenvatting als bekeken'}"
                             title="${recapWatched ? 'Bekeken (klik om te resetten)' : 'Markeer deze recap als bekeken'}"
-                            class="min-h-[44px] min-w-[44px] px-2 rounded-md border text-xs font-semibold shrink-0 cursor-pointer transition-colors flex items-center justify-center"
+                            class="min-h-[44px] min-w-[44px] px-2 rounded-xl border text-xs font-semibold shrink-0 cursor-pointer transition-colors inline-flex items-center justify-center"
                             style="${recapWatched
                               ? 'border-color: var(--team-accent); background-color: var(--team-accent-soft); color: var(--team-accent);'
                               : 'border-color: var(--border-subtle); background-color: var(--bg-elevated); color: var(--text-muted);'}">
-                      ✓
+                      ${checkSvg}
                     </button>
                   </div>
                 `;
               })())}
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2">
 
               <button type="button"
                       data-dpad="card"
                       data-action="toggle-boxscore"
                       data-game-id="${game.id}"
                       aria-expanded="${isExpanded}"
-                      class="min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                      class="flex-1 sm:flex-initial min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                       style="${isExpanded ? 'border-color: var(--team-accent); color: var(--team-accent); background-color: var(--team-accent-soft);' : 'color: var(--text-primary);'}">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 3v18h18"></path>
@@ -7297,7 +7647,10 @@
                   <path d="M13 17V5"></path>
                   <path d="M8 17v-3"></path>
                 </svg>
-                <span>Boxscore ${isExpanded ? '▲' : '▼'}</span>
+                <span>Boxscore</span>
+                <svg class="w-3.5 h-3.5 shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </button>
 
               <button type="button"
@@ -7307,7 +7660,7 @@
                       aria-pressed="${isWatched}"
                       aria-label="${isWatched ? 'Bekeken' : 'Markeer als bekeken'}"
                       title="${isWatched ? 'Bekeken (score ontgrendeld)' : 'Markeer als bekeken'}"
-                      class="min-h-[44px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                      class="min-h-[44px] min-w-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                       style="${isWatched ? 'border-color: var(--team-accent); color: var(--team-accent); background-color: var(--team-accent-soft);' : 'color: var(--text-secondary);'}">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"></polyline>
@@ -7322,8 +7675,8 @@
                       aria-pressed="${inWatchlist}"
                       aria-label="${inWatchlist ? 'Verwijder uit Watch Later' : 'Zet in Watch Later'}"
                       title="${inWatchlist ? 'In Watch Later wachtrij' : 'Toevoegen aan Watch Later'}"
-                      class="min-h-[44px] min-w-[44px] px-3 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center cursor-pointer transition-colors"
-                      style="${inWatchlist ? 'border-color: var(--team-accent); color: var(--team-accent);' : 'color: var(--text-secondary);'}">
+                      class="min-h-[44px] min-w-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center justify-center cursor-pointer transition-colors"
+                      style="${inWatchlist ? 'border-color: var(--team-accent); color: var(--team-accent); background-color: var(--team-accent-soft);' : 'color: var(--text-secondary);'}">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${inWatchlist ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                 </svg>
@@ -7556,6 +7909,9 @@
         appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
         saveState();
         applyTheme(appState.theme);
+        applyTeamBranding(appState.favoriteTeam);
+        renderGames();
+        renderWatchlist();
       });
 
       // Terug naar boven knoppen onderaan lange lijsten
@@ -7610,6 +7966,9 @@
         appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
         saveState();
         applyTheme(appState.theme);
+        applyTeamBranding(appState.favoriteTeam);
+        renderGames();
+        renderWatchlist();
       });
 
       // Filter tabs
@@ -8127,6 +8486,23 @@
         showToast(`Verversingsfrequentie ingesteld op ${appState.refreshIntervalMin} minuten.`);
       });
 
+      document.getElementById('setting-show-team-logos').addEventListener('change', (e) => {
+        appState.showTeamLogos = Boolean(e.target.checked);
+        saveState();
+        applyTeamBranding(appState.favoriteTeam);
+        renderGames();
+        renderWatchlist();
+        renderSettingsLists();
+        if (currentTheaterGameId) {
+          updateTheaterMatchupUi(getGameById(currentTheaterGameId));
+        }
+        if (currentBoxscoreGameId && !document.getElementById('boxscore-modal').classList.contains('hidden')) {
+          const bsGame = getGameById(currentBoxscoreGameId);
+          if (bsGame && isGameScoreVisible(bsGame.id)) renderBoxscoreData(bsGame);
+        }
+        showToast(appState.showTeamLogos ? 'Officiële NBA-teamlogo\'s ingeschakeld.' : 'Compacte 3-letterbadges in teamkleur ingeschakeld.');
+      });
+
       document.getElementById('yt-api-key-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const keyInput = document.getElementById('setting-yt-api-key');
@@ -8300,7 +8676,7 @@
     }
 
     function initApp() {
-      addDebugLog('Init', 'CourtSide Hub gestart (v1.14.0-mobile-drawer).', true);
+      addDebugLog('Init', 'CourtSide Hub gestart (v1.16.0-broadcast-polish).', true);
       selectedDateStr = getDefaultBrusselsDateStr();
       updateDatePickerUi();
       populateTeamDropdown();
